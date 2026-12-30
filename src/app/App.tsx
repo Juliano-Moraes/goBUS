@@ -1,17 +1,16 @@
-import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import type { Pacote, Parada } from '../dados/tipos.ts';
 import type { PassagemViva } from '../regras/aovivo.ts';
 import { linhasPorParada } from '../regras/busca.ts';
-import { NOME_DIA, tipoDoDia, type TipoDia } from '../regras/calendario.ts';
+import { tipoDoDia } from '../regras/calendario.ts';
 import { diaEmCaxias, pacoteVale } from '../regras/passagens.ts';
 import { aPe, distancia, minutosAte, paradasPerto, situacao, type Lugar } from '../regras/perto.ts';
-import { tabelaDaLinha } from '../regras/tabela.ts';
-import { hhmm, ir, proximos, rumo, useAgora, useFavoritas, useGps, usePacote, useRota, useVivo, voltar } from './dados.ts';
+import { hhmm, ir, proximos, rumo, useAgora, useFavoritas, useGps, usePacote, useRota, useVivo, inicio } from './dados.ts';
 import { bairroPerto } from '../regras/lugares.ts';
 import { CampoLugar, useLugares } from './CampoLugar.tsx';
 import { BotaoOnibus, linkOnibus, Onibus } from './Onibus.tsx';
 import { rodando } from '../regras/onibus.ts';
-import { proximoDeHoje } from '../regras/linhas.ts';
+import { Horarios } from './Horarios.tsx';
 import { Estrela, Linhas } from './Linhas.tsx';
 import { Acompanhar, Planejar, viagemAberta } from './Planejar.tsx';
 const Mapa = lazy(() => import('./Mapa.tsx'));
@@ -31,7 +30,7 @@ export default function App() {
 function Telas({ p }: { p: Pacote }) {
   const agora = useAgora(), rota = useRota(), gps = useGps(rota[0] === 'acompanhar' ? 8 : 30), { fav, trocar } = useFavoritas();
   const [manual, setManual] = useState<(Lugar & { nome: string }) | null>(null), base = useLugares(p, !!manual), [filtro, setFiltro] = useState<Filtro>(''), [aberto, setAberto] = useState(false);
-  const [porLinha, setPorLinha] = useState(false), aba = rota[0] === 'linha' ? 'linha' : rota[0] === 'planejar' || rota[0] === 'acompanhar' ? 'planejar' : 'parada', eu: Lugar | null = manual ?? gps.lugar;
+  const [porLinha, setPorLinha] = useState(false), aba = rota[0] === 'linha' || rota[0] === 'horarios' ? 'linha' : rota[0] === 'planejar' || rota[0] === 'acompanhar' ? 'planejar' : 'parada', eu: Lugar | null = manual ?? gps.lugar;
   const escolhendo = rota[0] === 'lugar', idTela = rota[0] === 'parada' ? rota[1] : undefined;
   const todas = useMemo(() => Object.values(p.paradas), [p]), dia = diaEmCaxias(agora);
   const servidas = useMemo(() => { const m = linhasPorParada(p, tipoDoDia(dia)); return todas.filter((q) => m.has(q.id)); }, [p, dia]);
@@ -58,25 +57,24 @@ function Telas({ p }: { p: Pacote }) {
   const voltarAqui = () => { setManual(null); if (!gps.lugar) gps.tentar(); };
   const ctx: Ctx = { p, agora, fav, trocar, temLugar: !!eu };
 
-  if (rota[0] === 'horarios' && rota[1]) return <Horarios key={rota.join('/')} eu={eu} p={p} agora={agora} codigo={rota[1]} paradaId={rota[2]} dia={dia} />;
-  if (rota[0] === 'onibus' && rota[1]) return <Onibus key={rota.join('/')} p={p} agora={agora} viagemId={rota[1]} saida={Number(rota[2])} paradaId={rota[3]} eu={eu} escolhido={!!manual} gps={gps.lugar} />;
-  if (escolhendo) return <EscolherLugar p={p} eu={eu} escolhido={!!manual} servidas={servidas} gps={gps.estado} usar={(l) => { setManual(l); setAberto(false); ir('parada'); }} usarGps={() => { setManual(null); gps.tentar(); ir('parada'); }} />;
+  if (escolhendo) return <EscolherLugar p={p} eu={eu} escolhido={!!manual} servidas={servidas} gps={gps.estado} ondeEstou={gps.lugar} usar={(l) => { setManual(l); setAberto(false); ir('parada'); }} usarGps={() => { setManual(null); gps.tentar(); ir('parada'); }} />;
 
   const abas = <nav className="abas" aria-label="Telas"><a href="#/parada" aria-current={aba === 'parada' ? 'page' : undefined}>Perto de mim</a><a href="#/linha" aria-current={aba === 'linha' ? 'page' : undefined}>Horários</a><a href="#/planejar" aria-current={aba === 'planejar' ? 'page' : undefined}>Planejar</a></nav>;
+  if (rota[0] === 'horarios' && rota[1]) return <><Horarios key={rota[1]} eu={eu} escolhido={!!manual} p={p} agora={agora} codigo={rota[1]} paradaId={rota[2] === 'perto' ? undefined : rota[2]} perto={rota[2] === 'perto' ? rota[3] : undefined} dia={dia} />{abas}</>;
+  if (rota[0] === 'onibus' && rota[1]) return <><Onibus key={rota.join('/')} p={p} agora={agora} viagemId={rota[1]} saida={Number(rota[2])} paradaId={rota[3] === '-' ? undefined : rota[3]} dia={rota[4]} eu={eu} escolhido={!!manual} gps={gps.lugar} />{abas}</>;
   const avisos = <>
     {!pacoteVale(p, agora) && <p className="faixa">Os horários são de {p.coletadoEm.split('-').reverse().join('/')} e podem ter mudado.</p>}
     {falhou && <p className="faixa">Sem o ao vivo agora: mostrando os horários de tabela.</p>}
   </>;
   if (aba === 'planejar') return <>{rota[0] === 'acompanhar' ? <Acompanhar p={p} agora={agora} aqui={gps.lugar} /> : <>{viagemAberta() && <a className="em-viagem" href="#/acompanhar">Você tem uma viagem em andamento. Voltar para ela ›</a>}{!pacoteVale(p, agora) && <p className="faixa">Os horários são de {p.coletadoEm.split('-').reverse().join('/')} e podem ter mudado.</p>}<Planejar p={p} agora={agora} aqui={gps.lugar ?? manual} indice={rota[1]} /></>}{abas}</>;
-  if (aba === 'linha') return <><Linhas p={p} ctx={ctx} />{abas}</>;
+  if (aba === 'linha') return <><Linhas p={p} ctx={ctx} agora={agora} />{abas}</>;
   if (!eu && !foco) return <><main className="corpo">{avisos}<SemLugar estado={gps.estado} tentar={gps.tentar} /></main>{abas}</>;
 
   return <>
-    {!foco && <div className="lugar-topo"><span><small>Paradas perto de</small><b>{nomeLugar ?? 'Onde você está'}</b></span><a href="#/lugar">Trocar lugar</a></div>}
+    <div className="lugar-topo"><span><small>Paradas perto de</small><b>{nomeLugar ?? 'Onde você está'}</b></span><a href="#/lugar">Trocar lugar</a></div>
     <div className={'moldura' + (aberto && !foco ? ' aberta' : '')}><Suspense fallback={<div className="mapa" />}>
-      <Mapa eu={eu} pinos={(foco ? cartoes : naLista).map(({ parada, cor, n }) => ({ parada, cor, n }))} foco={foco?.parada} outras={foco ? undefined : servidas} aberto={aberto && !foco} tocarParada={(id) => ir(aba, id)} escolhido={!!manual} gps={manual && gps.lugar} {...(foco ? {} : { arrastar: marcar })} />
+      <Mapa eu={eu} pinos={cartoes.filter((c) => c === foco || naLista.includes(c)).map((c) => ({ parada: c.parada, cor: c.cor, n: c.n, ...(c === foco && { rotulo: c.parada.nome }) }))} foco={foco?.parada} outras={servidas} nomeVoce meuLocal={voltarAqui} aberto={aberto && !foco} tocarParada={(id) => ir(aba, id)} escolhido={!!manual} gps={manual && gps.lugar} {...(foco ? {} : { arrastar: marcar })} />
     </Suspense></div>
-    {manual && !foco && <button className="voltar-aqui" onClick={voltarAqui}><i />Voltar para onde estou</button>}
     <main className="corpo">{avisos}
       {foco ? <Detalhe c={foco} porLinha={porLinha} ctx={ctx} filtro={filtro} setFiltro={setFiltro} passa={passaFiltro} />
         : <>
@@ -171,42 +169,19 @@ function ListaLinhas({ c, ctx, passa, tudo }: ListaProps) {
   </>;
 }
 
-function Voltar({ para }: { para: string }) { return <button className="voltar" onClick={() => voltar(para)}>← Voltar</button>; }
+const Voltar = () => <button className="voltar" onClick={inicio}>← Voltar ao início</button>;
 
 function Detalhe({ c, porLinha, ctx, filtro, setFiltro, passa }: { c: Cartao; porLinha: boolean; ctx: Ctx; filtro: Filtro; setFiltro: (f: Filtro) => void; passa: (x: PassagemViva) => boolean }) {
   const props = { c, ctx, passa, tudo: true };
-  return <><Voltar para="#/parada" /><h1 className="cabeca solta" style={{ '--c': c.cor } as any}><Cabeca c={c} temLugar={ctx.temLugar} /></h1>
+  return <><Voltar /><h1 className="cabeca solta" style={{ '--c': c.cor } as any}><Cabeca c={c} temLugar={ctx.temLugar} /></h1>
     <BarraSentido filtro={filtro} set={setFiltro} /><div className="cartao" style={{ '--c': c.cor } as any}>{porLinha ? <ListaLinhas {...props} /> : <ListaHora {...props} />}</div></>;
 }
 
-function EscolherLugar({ p, eu, escolhido, servidas, gps, usar, usarGps }: { p: Pacote; eu: Lugar | null; escolhido: boolean; servidas: Parada[]; gps: string; usar: (l: Lugar & { nome: string }) => void; usarGps: () => void }) {
+function EscolherLugar({ p, eu, escolhido, servidas, gps, ondeEstou, usar, usarGps }: { p: Pacote; eu: Lugar | null; escolhido: boolean; servidas: Parada[]; gps: string; ondeEstou: Lugar | null; usar: (l: Lugar & { nome: string }) => void; usarGps: () => void }) {
   const base = useLugares(p, true);
-  return <main className="corpo inteiro"><Voltar para="#/parada" /><h1>Ver paradas de que lugar?</h1>
+  return <main className="corpo inteiro"><Voltar /><h1>Ver paradas de que lugar?</h1>
     <CampoLugar rotulo="Digite ou fale o bairro, a rua ou um lugar conhecido" dica="Ex.: Desvio Rizzo" valor="" base={base} escolher={usar} focar />
     <p className="onde">Ou arraste o mapa e toque no lugar:</p><div className="moldura solta rota"><Suspense fallback={<div className="mapa" />}>
-      <Mapa eu={eu} escolhido={escolhido} outras={servidas} tocarParada={(id) => ir('parada', id)} tocarMapa={(l) => usar({ ...l, nome: '' })} /></Suspense></div>
+      <Mapa eu={eu} escolhido={escolhido} gps={escolhido ? ondeEstou : null} nomeVoce outras={servidas} tocarParada={(id) => ir('parada', id)} tocarMapa={(l) => usar({ ...l, nome: '' })} /></Suspense></div>
     <button className="vazado" onClick={usarGps}>{gps === 'ok' ? 'Usar a minha localização' : 'Tentar pela minha localização'}</button></main>;
-}
-
-const TIPOS: TipoDia[] = ['util', 'sabado', 'domingo', 'feriado'];
-function Horarios({ p, agora, codigo, paradaId, dia, eu }: { p: Pacote; agora: Date; codigo: string; paradaId?: string; dia: string; eu: Lugar | null }) {
-  const parada = paradaId ? p.paradas[paradaId] : undefined, [naParada, setNaParada] = useState(!!parada), [tipo, setTipo] = useState<TipoDia>(tipoDoDia(dia));
-  const t = useMemo(() => tabelaDaLinha(p, codigo, naParada ? paradaId : undefined), [p, codigo, paradaId, naParada]);
-  if (!t) return <main className="corpo inteiro"><Voltar para="#/linha" /><h1>Linha não encontrada</h1></main>;
-  const h = (b: (typeof t.blocos)[number], d: TipoDia) => b.colunas.find((c) => c.tipo === d)!.horarios, roda = (d: TipoDia) => t.blocos.some((b) => h(b, d).length);
-  const botao = (on: boolean, texto: string, f: () => void, trava = false): ReactNode => <button key={texto} disabled={trava} aria-pressed={on} onClick={f}>{texto}{trava && <small>não passa</small>}</button>;
-  const seg = (agora.getTime() / 1000 - 10_800) % 86_400, hoje = tipo === tipoDoDia(dia);
-  /** Parada desta linha mais perto da pessoa; no ponto final não se embarca. */
-  const pertinho = (b: (typeof t.blocos)[number]) => eu && !(naParada && parada) ? [...new Set(b.trajetos.flatMap((j) => j.ids.slice(0, -1)))].map((id) => ({ q: p.paradas[id]!, m: distancia(eu, p.paradas[id]!) })).filter((x) => x.m <= 600).sort((a, c) => a.m - c.m)[0]?.q : undefined;
-  return <main className="corpo inteiro"><Voltar para="#/linha" /><h1 className="titulo-linha"><span className="cod">{t.codigo}</span>{t.nome}</h1>
-    {parada && <div className="sentido dois" role="group" aria-label="Horários de onde?">{botao(naParada, 'Nesta parada', () => setNaParada(true))}{botao(!naParada, 'No ponto inicial', () => setNaParada(false))}</div>}
-    <p className="onde">{naParada && parada ? <>Hora em que passa em <b>{parada.nome}</b></> : 'Hora em que sai do ponto inicial'}, pela tabela de {t.coletadoEm.split('-').reverse().join('/')}.</p>
-    <div className="sentido quatro" role="group" aria-label="Que dia?">{TIPOS.map((d) => botao(d === tipo, NOME_DIA[d], () => setTipo(d), !roda(d)))}</div>
-    {!roda(tipo) && <p className="cartao vazio">Escolha um dos dias em que a {codigo} passa aqui.</p>}
-    {t.blocos.filter((b) => h(b, tipo).length).map((b) => { const prox = hoje ? proximoDeHoje(p, codigo, h(b, tipo), dia, seg) : null, x = prox === null ? undefined : h(b, tipo)[prox], perto = pertinho(b); return <section className="cartao" key={b.titulo + b.saidaDe}><h2>{b.titulo}</h2>
-      {x ? <p className="proximo">Próximo <b>{x.hora}</b>{(() => { const m = Math.max(0, Math.floor((((+x.hora.slice(0, 2) * 60 + +x.hora.slice(3)) * 60 - seg + 86_400) % 86_400) / 60)); return m < 60 ? `em ${m} min` : ''; })()}</p> : prox !== null && <p className="proximo">Hoje não tem mais. O último foi <b>{h(b, tipo).at(-1)!.hora}</b></p>}
-      <div className="grade">{h(b, tipo).map((x, i) => hoje && rodando(p.viagens[x.viagemId]!, x.saida, agora) ? <a className="hora rodando" key={i} href={linkOnibus(x.viagemId, x.saida, naParada ? paradaId : undefined)} aria-label={`${x.hora}, na rua agora: ver no mapa`}>{x.hora}</a> : <span className={'hora' + (prox === null || i > prox ? '' : i === prox ? ' prox' : ' foi')} key={i}>{x.hora}</span>)}</div>
-      {hoje && h(b, tipo).some((x) => rodando(p.viagens[x.viagemId]!, x.saida, agora)) && <p className="nota"><span className="hora rodando">12:00</span> Está na rua agora: toque na hora para ver no mapa.</p>}
-      {perto && <a className="vazado" href={`#/horarios/${codigo}/${perto.id}`}>Que horas passa perto de mim<small>{perto.nome}</small></a>}
-      <details><summary>Ver a hora em outra parada</summary>{b.trajetos.map((j) => <div key={j.nome}><p className="secao">{j.nome}</p><ol>{j.paradas.map((n, i) => <li key={i}>{i < j.paradas.length - 1 ? <a href={`#/horarios/${codigo}/${j.ids[i]}`}>{n}</a> : n}</li>)}</ol></div>)}</details></section>; })}</main>;
 }

@@ -94,11 +94,8 @@ export function useRota(): string[] {
   useEffect(() => { const f = () => { set(ler()); scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   return r;
 }
-/** Conta as telas abertas dentro do app: "Voltar" nunca sai dele nem fica sem efeito. */
-let tela = 0;
-const marcarTela = () => { const n = history.state?.tela; if (typeof n === 'number') tela = n; else history.replaceState({ tela: ++tela }, ''); };
-if (typeof history !== 'undefined') { if (typeof history.state?.tela === 'number') tela = history.state.tela; else history.replaceState({ tela: 0 }, ''); addEventListener('hashchange', marcarTela); }
-export const voltar = (para: string) => { if (tela > 0) history.back(); else location.hash = para; };
+/** O "Voltar" da tela leva sempre ao início (Juliano, 30/12). Passo a passo é o voltar do celular ou do navegador. */
+export const inicio = () => { location.hash = '#/parada'; };
 export const ir = (...partes: string[]) => { location.hash = '/' + partes.map(encodeURIComponent).join('/'); };
 
 export const hhmm = (d: Date) => new Date(d.getTime() - 108e5).toISOString().slice(11, 16);

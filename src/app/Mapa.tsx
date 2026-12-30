@@ -12,13 +12,16 @@ export interface Ponta extends Lugar { letra: string; nome: string; mover?: (l: 
 export interface Traco { coords: Coord[]; cor: string; aPe: boolean; /** parte da linha que não interessa agora */ fraco?: boolean }
 interface Props {
   eu?: Lugar | null; pinos?: Pino[]; foco?: Parada; /** todas as paradas, sempre à vista */ outras?: Parada[]; aberto?: boolean; tocarParada?: (id: string) => void; tocarMapa?: (l: Lugar) => void;
-  /** `eu` foi escolhido, não é o GPS */ escolhido?: boolean; /** onde a pessoa está de verdade, quando `eu` é um lugar escolhido */ gps?: Lugar | null; /** arrastou o mapa: o meio dele é o novo lugar */ arrastar?: (l: Lugar) => void; pontas?: Ponta[]; tracos?: Traco[]; /** mostra só estes pontos */ enquadrar?: Lugar[]; /** só reenquadra quando este valor muda */ quadro?: string; semRaio?: boolean; /** escreve "Você" no ponto azul */ nomeVoce?: boolean;
-  /** paradas do trajeto do ônibus */ paradas?: (Parada & { passou: boolean; i?: number })[]; /** tocou numa parada do trajeto: posição dela na viagem */ tocarTrajeto?: (i: number) => void; /** parada em destaque, com o nome à vista */ marcada?: Parada; onibus?: { lat: number; lng: number; rotulo: string; caminho: Coord[] };
+  /** `eu` foi escolhido, não é o GPS */ escolhido?: boolean; /** onde a pessoa está de verdade, quando `eu` é um lugar escolhido */ gps?: Lugar | null; /** arrastou o mapa: o meio dele é o novo lugar */ arrastar?: (l: Lugar) => void; pontas?: Ponta[]; tracos?: Traco[]; /** mostra só estes pontos */ enquadrar?: Lugar[]; /** só reenquadra quando este valor muda */ quadro?: string; semRaio?: boolean; /** escreve "Você" no ponto azul */ nomeVoce?: boolean; /** botão "Voltar para o meu local", quando o mapa está em outro lugar */ meuLocal?: () => void;
+  /** paradas do trajeto do ônibus */ paradas?: (Parada & { passou: boolean; i?: number })[]; /** tocou numa parada do trajeto: posição dela na viagem */ tocarTrajeto?: (i: number) => void; /** parada em destaque, com o nome à vista */ marcada?: Parada; onibus?: { lat: number; lng: number; rotulo: string; caminho: Coord[]; /** posição da tabela, não do GPS */ previsto?: boolean };
 }
 const CENTRO: [number, number] = [-51.1794, -29.168];
 const pontos = (ps: Parada[]) => ({ type: 'FeatureCollection' as const, features: ps.map((q) => ({ type: 'Feature' as const, properties: { id: q.id }, geometry: { type: 'Point' as const, coordinates: [q.lng, q.lat] } })) });
 const riscos = (ts: Traco[]) => ({ type: 'FeatureCollection' as const, features: ts.map((t) => ({ type: 'Feature' as const, properties: { cor: t.cor, pe: t.aPe, fraco: !!t.fraco }, geometry: { type: 'LineString' as const, coordinates: t.coords } })) });
-const circulo = (c: Lugar | null, m: number) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: c ? [Array.from({ length: 65 }, (_, i) => { const a = (i / 32) * Math.PI; return [c.lng + (m / 111_195 / Math.cos((c.lat * Math.PI) / 180)) * Math.cos(a), c.lat + (m / 111_195) * Math.sin(a)]; })] : [] } });
+/** Azul: em volta de onde a pessoa está. Laranja: em volta do lugar escolhido. */
+const AZUL = '#1a73e8', LARANJA = '#d84300';
+const volta = (c: Lugar, m = 300): Coord[] => Array.from({ length: 65 }, (_, i) => { const a = (i / 32) * Math.PI; return [c.lng + (m / 111_195 / Math.cos((c.lat * Math.PI) / 180)) * Math.cos(a), c.lat + (m / 111_195) * Math.sin(a)]; });
+const circulos = (cs: [Lugar | null, string][]) => ({ type: 'FeatureCollection' as const, features: cs.flatMap(([c, cor]) => (c ? [{ type: 'Feature' as const, properties: { cor }, geometry: { type: 'Polygon' as const, coordinates: [volta(c)] } }] : [])) });
 const NADA: never[] = [];
 const doTrajeto = (ps: (Parada & { passou: boolean; i?: number })[]) => ({ type: 'FeatureCollection' as const, features: ps.map((q) => ({ type: 'Feature' as const, properties: { passou: q.passou, i: q.i ?? -1 }, geometry: { type: 'Point' as const, coordinates: [q.lng, q.lat] } })) });
 /** Caminho pela rua entre duas posições do ônibus; se não der para seguir o trajeto, vai reto. */
@@ -29,19 +32,24 @@ function caminhoEntre(cs: Coord[], a: Coord, b: Coord): Coord[] {
 
 export default function Mapa(props: Props) {
   const { eu = null, pinos = NADA, foco, outras = NADA, aberto = false, pontas = NADA, tracos = NADA, enquadrar, semRaio, gps = null, paradas = NADA, onibus } = props;
-  const caixa = useRef<HTMLDivElement>(null), mapa = useRef<ml.Map>(null), acao = useRef(props), arrastou = useRef(false), doMapa = useRef(''), [pronto, setPronto] = useState(false);
+  const caixa = useRef<HTMLDivElement>(null), mapa = useRef<ml.Map>(null), acao = useRef(props), arrastou = useRef(false), doMapa = useRef(''), [pronto, setPronto] = useState(false), [fora, setFora] = useState(false), praMim = useRef(false), euDoQuadro = useRef('');
+  const eueu = props.escolhido ? gps : eu, escolha = props.escolhido ? eu : null, euRef = useRef(eueu);
+  euRef.current = eueu;
+  const conferir = () => { const m = mapa.current, l = euRef.current; setFora(!!m && !!l && !m.getBounds().contains([l.lng, l.lat])); };
   acao.current = props;
   useEffect(() => {
     const m = new ml.Map({ container: caixa.current!, style: 'https://tiles.openfreemap.org/styles/bright', center: CENTRO, zoom: 14, maxZoom: 18, dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true } });
     mapa.current = m;
     m.touchZoomRotate.disableRotation();
-    // no computador, a rodinha rola a página; o zoom fica nos botões + e −
-    m.scrollZoom.disable();
+    // computador: mapa e lista ficam lado a lado, então a rodinha sobre o mapa dá zoom. Em tela estreita ela rola a página
+    const larga = matchMedia('(min-width:900px)'), rodinha = () => { if (larga.matches) m.scrollZoom.enable(); else m.scrollZoom.disable(); };
+    rodinha(); larga.addEventListener('change', rodinha);
     if (matchMedia('(pointer:fine)').matches) m.addControl(new ml.NavigationControl({ showCompass: false }), 'top-left');
     m.on('load', () => {
       caixa.current?.querySelector('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show'); // créditos ficam no botão "i"
-      m.addSource('raio', { type: 'geojson', data: circulo(null, 0) });
-      m.addLayer({ id: 'raio', type: 'line', source: 'raio', paint: { 'line-color': '#0b6b4f', 'line-width': 2, 'line-dasharray': [2, 2] } });
+      m.addSource('raio', { type: 'geojson', data: circulos([]) });
+      m.addLayer({ id: 'raio-dentro', type: 'fill', source: 'raio', paint: { 'fill-color': ['get', 'cor'], 'fill-opacity': 0.08 } });
+      m.addLayer({ id: 'raio', type: 'line', source: 'raio', paint: { 'line-color': ['get', 'cor'], 'line-width': 2.5, 'line-dasharray': [2, 2] } });
       m.addSource('tracos', { type: 'geojson', data: riscos([]) });
       m.addLayer({ id: 'onibus', type: 'line', source: 'tracos', filter: ['!', ['get', 'pe']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'cor'], 'line-width': ['case', ['get', 'fraco'], 4, 8], 'line-opacity': ['case', ['get', 'fraco'], 0.3, 0.9] } });
       m.addLayer({ id: 'pe', type: 'line', source: 'tracos', filter: ['get', 'pe'], paint: { 'line-color': '#1a73e8', 'line-width': 4, 'line-dasharray': [1, 1.2] } });
@@ -53,8 +61,9 @@ export default function Mapa(props: Props) {
     });
     // arrastar com o dedo: uma mira marca o meio do mapa e, ao parar, as paradas passam a ser as dali
     let andando = false;
-    m.on('dragstart', () => { if (acao.current.arrastar) { andando = true; caixa.current?.classList.add('mirando'); } });
+    m.on('dragstart', () => { if (acao.current.arrastar) { andando = true; caixa.current?.classList.add('mirando'); } else doMapa.current = ''; });
     m.on('moveend', () => {
+      conferir();
       if (!andando) return;
       andando = false; caixa.current?.classList.remove('mirando');
       const c = m.getCenter(), l = { lat: c.lat, lng: c.lng }, a = acao.current;
@@ -74,7 +83,7 @@ export default function Mapa(props: Props) {
     });
     const ro = new ResizeObserver(() => m.resize());
     ro.observe(caixa.current!);
-    return () => { ro.disconnect(); m.remove(); };
+    return () => { larga.removeEventListener('change', rodinha); ro.disconnect(); m.remove(); };
   }, []);
 
   const chave = pinos.map((p) => p.parada.id + p.cor).join() + (foco?.id ?? ''), chavePontas = pontas.map((p) => `${p.letra}${p.lat},${p.lng}`).join();
@@ -101,7 +110,7 @@ export default function Mapa(props: Props) {
       e.className = 'pino'; e.style.setProperty('--c', p.cor); e.textContent = p.n; e.setAttribute('aria-label', `Parada ${p.n}: ${p.parada.nome}`);
       if (p.rotulo) { const t = document.createElement('span'); t.textContent = p.rotulo; e.append(t); e.classList.add('embarque'); }
       e.onclick = (ev) => { ev.stopPropagation(); acao.current.tocarParada?.(p.parada.id); };
-      marcas.push(new ml.Marker({ element: e, opacity: foco && foco.id !== p.parada.id ? '0.4' : '1' }).setLngLat([p.parada.lng, p.parada.lat]).addTo(m));
+      marcas.push(new ml.Marker({ element: e }).setLngLat([p.parada.lng, p.parada.lat]).addTo(m));
     }
     return () => marcas.forEach((x) => x.remove());
   }, [chave]);
@@ -126,7 +135,8 @@ export default function Mapa(props: Props) {
     return () => marcas.forEach((x) => x.remove());
   }, [chavePontas]);
 
-  useEffect(() => { if (pronto) mapa.current!.getSource<ml.GeoJSONSource>('raio')?.setData(circulo(foco || semRaio ? null : eu, 300)); }, [pronto, eu?.lat, eu?.lng, foco, semRaio]);
+  useEffect(() => { if (pronto) mapa.current!.getSource<ml.GeoJSONSource>('raio')?.setData(circulos(semRaio ? [] : [[eueu, AZUL], [escolha, LARANJA]])); }, [pronto, eueu?.lat, eueu?.lng, escolha?.lat, escolha?.lng, semRaio]);
+  useEffect(conferir, [eueu?.lat, eueu?.lng]);
   useEffect(() => { if (pronto) mapa.current!.getSource<ml.GeoJSONSource>('outras')?.setData(pontos(outras)); }, [pronto, outras]);
   useEffect(() => { if (pronto) mapa.current!.getSource<ml.GeoJSONSource>('tracos')?.setData(riscos(tracos)); }, [pronto, tracos]);
   useEffect(() => { if (pronto) mapa.current!.getSource<ml.GeoJSONSource>('paradas')?.setData(doTrajeto(paradas)); }, [pronto, paradas]);
@@ -137,12 +147,12 @@ export default function Mapa(props: Props) {
     if (!onibus) { marca.current?.remove(); marca.current = null; return; }
     if (!marca.current) {
       const e = document.createElement('div');
-      e.className = 'bus'; e.textContent = onibus.rotulo; e.title = 'O ônibus';
+      e.className = 'bus' + (onibus.previsto ? ' previsto' : ''); e.textContent = onibus.rotulo; e.title = 'O ônibus';
       marca.current = new ml.Marker({ element: e }).setLngLat([onibus.lng, onibus.lat]).addTo(mapa.current!);
       return;
     }
     const k = marca.current, de = k.getLngLat(), fim: Coord = [onibus.lng, onibus.lat], c = caminhoEntre(onibus.caminho, [de.lng, de.lat], fim);
-    k.getElement().textContent = onibus.rotulo;
+    k.getElement().textContent = onibus.rotulo; k.getElement().classList.toggle('previsto', !!onibus.previsto);
     const som = [0]; // distância acumulada
     for (let i = 1; i < c.length; i++) som.push(som[i - 1]! + Math.hypot(c[i]![0] - c[i - 1]![0], c[i]![1] - c[i - 1]![1]));
     const total = som.at(-1)!;
@@ -160,13 +170,31 @@ export default function Mapa(props: Props) {
   useEffect(() => {
     if (arrastou.current) { arrastou.current = false; return; } // quem acabou de mexer no mapa não quer que ele pule
     // lugar escolhido no próprio mapa: fica no zoom em que a pessoa deixou
-    if (foco) doMapa.current = ''; else if (eu && doMapa.current === `${eu.lat},${eu.lng}`) return;
-    const alvos: Lugar[] = enquadrar ?? [...(eu ? [eu] : []), ...(foco ? [foco] : pinos.map((p) => p.parada)), ...pontas, ...tracos.flatMap((t) => t.coords.map(([lng, lat]) => ({ lat, lng })))];
+    if (!foco && !praMim.current && eu && doMapa.current === `${eu.lat},${eu.lng}`) return;
+    const meu = praMim.current && !props.escolhido && !!eu, raio = eu && !semRaio ? volta(eu).map(([lng, lat]) => ({ lat, lng })) : [];
+    const alvos: Lugar[] = enquadrar ?? [...(eu ? [eu] : []), ...(foco && !meu ? [] : raio), ...(foco ? (meu ? [] :  [foco]) : pinos.map((p) => p.parada)), ...pontas, ...tracos.flatMap((t) => t.coords.map(([lng, lat]) => ({ lat, lng })))];
     if (!alvos.length) return;
     const b = new ml.LngLatBounds();
     alvos.forEach((a) => b.extend([a.lng, a.lat]));
-    const t = setTimeout(() => { mapa.current?.resize(); mapa.current?.fitBounds(b, { padding: pinos.some((p) => p.rotulo) ? { top: 92, bottom: 48, left: 90, right: 90 } : 44, maxZoom: aberto ? 14.6 : 16.5, duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 400 }); }, 60);
+    const t = setTimeout(() => {
+      const m = mapa.current;
+      if (!m) return;
+      m.resize();
+      // tocou numa parada que já está à vista: o mapa fica como está, para a pessoa não se perder
+      const caixote = m.getContainer(), vejo = (l: Lugar | null) => { if (!l) return false; const q = m.project([l.lng, l.lat]); return q.x > 30 && q.y > 30 && q.x < caixote.clientWidth - 30 && q.y < caixote.clientHeight - 30; };
+      const k = `${eu?.lat},${eu?.lng}`, mesmo = euDoQuadro.current === k;
+      euDoQuadro.current = k;
+      if (foco && !meu && vejo(foco) && (mesmo || vejo(eu))) return;
+      if (eu) praMim.current = false;
+      m.fitBounds(b, { padding: pinos.some((p) => p.rotulo) ? { top: 92, bottom: 48, left: 90, right: 90 } : raio.length ? 26 : 44, maxZoom: aberto ? 14.6 : 16.5, duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 400 });
+    }, 60);
     return () => clearTimeout(t);
   }, [quadro ?? `${eu?.lat},${eu?.lng}|${chave}|${chavePontas}`, aberto, tracos]);
-  return <div ref={caixa} className="mapa" role="region" aria-label="Mapa" />;
+  const irPraMim = () => {
+    doMapa.current = '';
+    if (props.escolhido || !eueu) praMim.current = true; // o quadro novo vem quando o lugar mudar
+    else { const b = new ml.LngLatBounds(); volta(eueu).forEach((c) => b.extend(c)); mapa.current!.fitBounds(b, { padding: 26, maxZoom: 16.5, duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 400 }); }
+    props.meuLocal!();
+  };
+  return <><div ref={caixa} className="mapa" role="region" aria-label="Mapa" />{props.meuLocal && (props.escolhido || fora) && <button className="meu-local" onClick={irPraMim}><i />Voltar para o meu local</button>}</>;
 }

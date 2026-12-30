@@ -6,6 +6,7 @@ import net from 'node:net';
 import { extname, join, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { lerVivo, type Vivo } from '../regras/aovivo.ts';
+import { lerAvisos, type Aviso } from '../regras/avisos.ts';
 import { lerVeiculos, type Veiculo } from '../regras/onibus.ts';
 
 const RAIZ = resolve('dist'), PACOTE = 'dados/pacote.json', CACHE_MS = 25_000;
@@ -49,11 +50,24 @@ function posicoes(viagem: string): Promise<Veiculo[] | null> {
   return r;
 }
 
+let avisos: { em: number; r: Promise<Aviso[] | null> } | undefined;
+function osAvisos(): Promise<Aviso[] | null> {
+  if (avisos && Date.now() - avisos.em < 600_000) return avisos.r;
+  const r = fetch('https://cdn.bus2.studio/api/alerts?project_hash=230tf', { signal: AbortSignal.timeout(8000) }).then(async (x) => (x.ok ? lerAvisos(await x.json()) : null)).catch(() => null);
+  avisos = { em: Date.now(), r };
+  r.then((x) => { if (!x) avisos = undefined; }); // falhou: tenta de novo no próximo pedido
+  return r;
+}
+
 async function atender(req: IncomingMessage, res: ServerResponse) {
   try {
     const u = new URL(req.url ?? '/', 'http://x');
     if (u.pathname === '/dados/pacote.json') return arquivo(req, res, PACOTE, false);
     if (u.pathname === '/dados/lugares.json') return arquivo(req, res, 'dados/lugares.json', false);
+    if (u.pathname === '/api/avisos') {
+      const a = await osAvisos();
+      return void res.writeHead(a ? 200 : 502, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(a ?? []));
+    }
     if (u.pathname === '/api/onibus') {
       conhecidos();
       const id = u.searchParams.get('viagem') ?? '';

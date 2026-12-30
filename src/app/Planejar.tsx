@@ -10,7 +10,7 @@ import { planejar, precoDe, type DeOnibus, type Opcao, type Passo, type Ponto, t
 import { TARIFAS, type Forma } from '../regras/tarifas.ts';
 import { decodificar, recorte } from '../regras/trajeto.ts';
 import { CampoLugar, useLugares } from './CampoLugar.tsx';
-import { hhmm, ir, rumo, useVivo, useLargo, voltar } from './dados.ts';
+import { hhmm, ir, rumo, useVivo, useLargo } from './dados.ts';
 import type { Pino, Ponta, Traco } from './Mapa.tsx';
 import { rodando } from '../regras/onibus.ts';
 import { BotaoOnibus, linkOnibus, useOnibus } from './Onibus.tsx';
@@ -116,7 +116,7 @@ export function Planejar({ p, agora, aqui, indice }: Props) {
   const pontas: Ponta[] = [...(origem ? [{ ...origem, letra: 'A', ...(de ? { mover: (l: Lugar) => setDe({ ...l, nome: de.nome }) } : {}) }] : []), ...(para ? [{ ...para, letra: 'B', mover: (l: Lugar) => setPara({ ...l, nome: para.nome }) }] : [])];
   const mapa = <div className={'moldura' + (op ? '' : ' solta rota')}><Suspense fallback={<div className="mapa" />}><Mapa pontas={pontas} tracos={tracos} pinos={pinos} semRaio /></Suspense></div>;
 
-  if (op) return <>{mapa}<main className="corpo"><button className="voltar" onClick={() => voltar('#/planejar')}>← Outras opções</button><Detalhe p={p} op={op} agora={agora} dados={dados} para={para!} /></main></>;
+  if (op) return <>{mapa}<main className="corpo"><button className="voltar" onClick={() => ir('planejar')}>← Outras opções</button><Detalhe p={p} op={op} agora={agora} dados={dados} para={para!} /></main></>;
   const passou = ops?.length && modo === 'agora' && ops[0]!.passos.some((x) => x.tipo === 'onibus' && x.inicio < agora.getTime() / 1000);
   const trocar = (l: LugarNome[], usar: (x: LugarNome) => void) => l.length > 0 && <p className="outros">Não é esse? {l.map((x, i) => <button key={i} onClick={() => usar(x)}>{x.nome}</button>)}</p>;
   return <main className="corpo inteiro"><h1>Para onde você vai?</h1>

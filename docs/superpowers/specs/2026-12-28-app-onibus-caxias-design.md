@@ -40,8 +40,25 @@ Três abas fixas: **Perto de mim**, **Horários**, **Planejar**. (Trocado em 28/
 - Até 20 minutos: mostra os minutos e "dá tempo", "corra!" ou "não dá tempo". Acima disso: só o horário.
 - Sem parada em 300 m: mostra as mais próximas, com a distância em destaque.
 - "Abrir mapa" mostra também as paradas mais longe.
+- Tocar numa parada não tira nada do mapa: o círculo, a posição da pessoa e as outras paradas continuam, e o mapa só se move se a parada estiver fora da vista. A escolhida fica maior e com o nome.
+- Lugar escolhido ("Trocar lugar" ou arrastando o mapa): pino e círculo de 300 m laranja. O lugar da pessoa continua em azul, com "Você" e o próprio círculo.
+- Botão "Voltar para o meu local" sobre o mapa, quando há lugar escolhido ou a pessoa saiu da vista. (30/12)
 
 ### 3.2 Horários
+**Pedidos do Juliano, 30/12, segunda leva (feito):**
+- Linha + rua: "29 sinimbu" na busca, ou o campo "Que horas passa perto de…" na página da linha. Mostra, para cada sentido, "Parada mais próxima do local informado", com distância, horários nela e, no mapa, o local, as paradas e a posição da pessoa.
+- Com um lugar ou uma parada escolhida, cada horário mostra em cima "Sai HH:MM" (hora de saída do ponto inicial) e, no quadro, a hora em que passa na parada. Não há botão "No ponto inicial" (tirado em 30/12: confundia).
+- Tocar numa parada do mapa (tela Horários) abre um cartão com os 3 próximos horários da linha nela, sem sair da tela.
+- Ônibus sem GPS: aparece tracejado, "previsto", onde deveria estar pela tabela; a posição real entra sozinha. O GPS só é ligado à volta alguns minutos depois da saída.
+- Avisos do Caxias Urbano (`/api/avisos`): os da linha na página dela, todos na aba Horários.
+- No computador, a rodinha sobre o mapa dá zoom (substitui a regra de 28/12). Em tela estreita ela rola a página.
+- 30/12, 15:04: as 76 linhas conferidas com o que o site publica, 8.301 saídas iguais.
+**Pedidos do Juliano, 30/12 (feito):**
+- Legenda das cores (próximo, na rua agora, mais tarde, já saiu). Toda hora é clicável e abre trajeto, paradas com a hora e, se estiver na rua, o ônibus.
+- Escolheu uma parada: título "Hora em que o ônibus passa em ..." e mapa com ela. A lista de paradas já traz a hora ao lado e diz de qual saída é.
+- "Hoje" é o primeiro botão e usa a tabela da data (ex.: Véspera de Ano-Novo); os tipos de dia ficam ao lado.
+- "Voltar ao início" leva sempre a Perto de mim, e o menu fica visível. Passo a passo é o voltar do navegador ou do celular.
+- Ônibus sem posição na fonte (30/12, 14:49: 13 de 49 voltas): dizer que é do sistema da empresa e mostrar as horas previstas, sem marcar parada como "passou".
 - Todas as linhas da cidade, sem depender de onde a pessoa está. Busca por número, nome, rua, bairro ou lugar, digitando ou falando. Enter abre a primeira.
 - Favoritas em cima. A busca continua lá ao voltar da tabela.
 - Na tabela de hoje: próximo horário em destaque, os que já saíram apagados, botão "Que horas passa perto de mim" e a hora em qualquer outra parada do trajeto.
@@ -136,7 +153,7 @@ Sempre "Saída bairro" (vai para o Centro) ou "Saída centro" (vai para o bairro
 
 ### Computador (Juliano, 28/12)
 
-A partir de 900 px: menu em cima, mapa parado à esquerda, lista rolando à direita. A rodinha nunca dá zoom no mapa (prendia a página); o zoom fica nos botões + e −. Testar sempre celular e computador.
+A partir de 900 px: menu em cima, mapa parado à esquerda, lista rolando à direita. A rodinha sobre o mapa dá zoom; sobre a lista, rola a página. Testar sempre celular e computador.
 
 ### L109 Circular Rodoviária/Fórum
 

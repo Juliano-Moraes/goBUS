@@ -1,0 +1,832 @@
+[
+ {
+  "linha": "AL04",
+  "tipo": "trajeto",
+  "texto": "AL04 Saída da EPI Imigrante: saiu Rua Conde D'Eu, 1142"
+ },
+ {
+  "linha": "AL04",
+  "tipo": "horario",
+  "texto": "AL04 Saída da EPI Imigrante, sábado: entrou 08:30, 10:00, 11:30, 13:00, 14:30, 16:00 e mais 2; saiu 06:20, 07:40, 08:20, 09:20, 10:20, 11:20 e mais 8"
+ },
+ {
+  "linha": "AL04",
+  "tipo": "horario",
+  "texto": "AL04 Saída do bairro, sábado: entrou 05:50, 08:50, 10:20, 11:50, 13:20, 14:50 e mais 3; saiu 06:00, 06:40, 08:00, 08:40, 09:40, 10:40 e mais 8"
+ },
+ {
+  "linha": "AL14",
+  "tipo": "horario",
+  "texto": "AL14 Saída da EPI Floresta, sábado: entrou 06:10, 07:10, 08:10, 09:10, 10:10, 11:10 e mais 9; saiu 06:00, 06:30, 07:00, 07:30, 08:00, 08:30 e mais 13"
+ },
+ {
+  "linha": "AL14",
+  "tipo": "horario",
+  "texto": "AL14 Saída do bairro, sábado: entrou 05:45, 06:30, 07:30, 08:30, 09:30, 10:30 e mais 9; saiu 05:50, 06:20, 06:50, 07:20, 07:50, 08:20 e mais 13"
+ },
+ {
+  "linha": "AL17",
+  "tipo": "trajeto",
+  "texto": "AL17 Saída da EPI Imigrante: saiu Rua Conde D'Eu, 1142"
+ },
+ {
+  "linha": "AL17",
+  "tipo": "horario",
+  "texto": "AL17 Saída da EPI Imigrante, sábado: entrou 07:10, 08:35, 11:10, 12:30, 13:50, 15:10 e mais 2; saiu 06:50, 07:30, 08:10, 08:55, 10:50, 11:50 e mais 7"
+ },
+ {
+  "linha": "AL17",
+  "tipo": "horario",
+  "texto": "AL17 Saída do bairro, sábado: entrou 06:05, 07:25, 08:55, 10:05, 11:30, 12:50 e mais 4; saiu 05:30, 06:10, 07:10, 07:50, 08:30, 09:15 e mais 9"
+ },
+ {
+  "linha": "AL22",
+  "tipo": "horario",
+  "texto": "AL22 Saída da EPI Floresta, sábado: entrou 06:15, 07:35, 09:05, 10:45, 12:25, 14:05 e mais 4; saiu 06:05, 07:00, 08:00, 09:10, 10:05, 11:05 e mais 7"
+ },
+ {
+  "linha": "AL22",
+  "tipo": "horario",
+  "texto": "AL22 Saída do bairro, sábado: entrou 06:30, 07:50, 09:20, 11:10, 12:50, 14:25 e mais 3; saiu 06:20, 07:20, 08:20, 09:30, 10:25, 11:25 e mais 6"
+ },
+ {
+  "linha": "AL24",
+  "tipo": "trajeto",
+  "texto": "AL24 Saída da EPI Floresta: saiu Avenida Therezinha Pauletti Sanvitto, 244"
+ },
+ {
+  "linha": "AL24",
+  "tipo": "trajeto",
+  "texto": "AL24 Saída do bairro: entrou Havan, Rua Cremona, 715, Avenida Itália, 596, Avenida Itália, 258, Estação Cel. Flores, Estação Praça da Bandeira e mais 10"
+ },
+ {
+  "linha": "AL24",
+  "tipo": "horario",
+  "texto": "AL24 Saída do bairro, dias úteis: entrou 22:40"
+ },
+ {
+  "linha": "AL24",
+  "tipo": "horario",
+  "texto": "AL24 Saída da EPI Floresta, sábado: entrou 06:45, 08:15, 09:55, 11:35, 13:15, 14:55 e mais 3; saiu 06:25, 07:25, 08:25, 09:25, 10:25, 11:25 e mais 8"
+ },
+ {
+  "linha": "AL24",
+  "tipo": "horario",
+  "texto": "AL24 Saída do bairro, sábado: entrou 07:00, 08:30, 10:10, 11:50, 13:30, 15:10 e mais 2; saiu 06:40, 07:40, 08:40, 09:40, 10:40, 11:40 e mais 6"
+ },
+ {
+  "linha": "AL38",
+  "tipo": "trajeto",
+  "texto": "AL38 Saída da EPI Imigrante: saiu Estrada Br122, 2087, Rua Angelina Michelon, 159, Rua Conde D'Eu, 1142"
+ },
+ {
+  "linha": "AL38",
+  "tipo": "horario",
+  "texto": "AL38 Saída da EPI Imigrante, sábado: entrou 06:30, 07:55, 10:00, 12:00, 13:30, 15:30 e mais 2; saiu 05:45, 06:40, 07:50, 09:05, 10:20, 11:35 e mais 6"
+ },
+ {
+  "linha": "AL38",
+  "tipo": "horario",
+  "texto": "AL38 Saída do bairro, sábado: entrou 06:45, 08:15, 10:20, 12:20, 13:50, 15:50 e mais 2; saiu 06:00, 07:00, 08:10, 09:25, 10:40, 11:55 e mais 5"
+ },
+ {
+  "linha": "AL42",
+  "tipo": "horario",
+  "texto": "AL42 Saída da EPI Imigrante, sábado: entrou 06:30, 07:30, 08:50, 10:00, 11:10, 12:20 e mais 6; saiu 06:20, 07:00, 07:40, 08:20, 09:00, 09:40 e mais 8"
+ },
+ {
+  "linha": "AL42",
+  "tipo": "horario",
+  "texto": "AL42 Saída do bairro, sábado: entrou 06:45, 07:45, 09:05, 10:15, 11:25, 12:35 e mais 6; saiu 06:35, 07:15, 07:55, 08:35, 09:15, 09:55 e mais 7"
+ },
+ {
+  "linha": "AL44",
+  "tipo": "trajeto",
+  "texto": "AL44 Saída da EPI Floresta: saiu Avenida Therezinha Pauletti Sanvitto, 244"
+ },
+ {
+  "linha": "AL44",
+  "tipo": "horario",
+  "texto": "AL44 Saída da EPI Floresta, sábado: entrou 06:45, 08:05, 09:25, 10:45, 13:25, 14:45 e mais 4; saiu 06:10, 06:50, 07:30, 08:10, 09:00, 09:50 e mais 8"
+ },
+ {
+  "linha": "AL44",
+  "tipo": "horario",
+  "texto": "AL44 Saída do bairro, sábado: entrou 05:35, 07:00, 08:20, 09:40, 11:00, 12:25 e mais 4; saiu 05:45, 06:25, 07:05, 07:45, 08:25, 09:15 e mais 8"
+ },
+ {
+  "linha": "AL46",
+  "tipo": "horario",
+  "texto": "AL46 Saída da EPI Imigrante, sábado: entrou 06:15, 07:45, 09:15, 10:45, 12:15, 13:45 e mais 4; saiu 07:00, 08:00, 10:15, 12:30, 14:45, 17:00 e mais 2"
+ },
+ {
+  "linha": "AL46",
+  "tipo": "horario",
+  "texto": "AL46 Saída do bairro, sábado: entrou 06:25, 07:55, 09:25, 10:55, 12:25, 13:55 e mais 4; saiu 06:10, 07:10, 08:10, 10:25, 12:40, 14:55 e mais 3"
+ },
+ {
+  "linha": "AL48",
+  "tipo": "horario",
+  "texto": "AL48 Saída da EPI Floresta, sábado: entrou 06:20, 07:50, 09:20, 10:50, 12:15, 13:45 e mais 2; saiu 05:45, 06:40, 07:40, 08:40, 09:40, 10:40 e mais 7"
+ },
+ {
+  "linha": "AL48",
+  "tipo": "horario",
+  "texto": "AL48 Saída do bairro, sábado: entrou 06:35, 08:10, 09:40, 11:10, 12:40, 14:05 e mais 4; saiu 06:10, 07:05, 08:05, 09:05, 10:05, 11:05 e mais 8"
+ },
+ {
+  "linha": "AL55",
+  "tipo": "trajeto",
+  "texto": "AL55 Saída da EPI Floresta: saiu Avenida Therezinha Pauletti Sanvitto, 244"
+ },
+ {
+  "linha": "AL55",
+  "tipo": "horario",
+  "texto": "AL55 Saída da EPI Floresta, sábado: entrou 06:00, 07:20, 10:00, 11:20, 12:40, 14:00 e mais 5; saiu 05:45, 06:25, 07:10, 07:55, 09:25, 10:10 e mais 10"
+ },
+ {
+  "linha": "AL55",
+  "tipo": "horario",
+  "texto": "AL55 Saída do bairro, sábado: entrou 06:12, 07:40, 08:55, 10:19, 11:38, 12:58 e mais 6; saiu 06:05, 06:45, 07:30, 08:15, 09:00, 09:45 e mais 10"
+ },
+ {
+  "linha": "AL56",
+  "tipo": "trajeto",
+  "texto": "AL56 Saída da EPI Floresta: saiu Avenida Therezinha Pauletti Sanvitto, 244"
+ },
+ {
+  "linha": "AL56",
+  "tipo": "horario",
+  "texto": "AL56 Saída da EPI Floresta, sábado: entrou 06:50, 07:50, 08:50, 09:50, 10:50, 11:50 e mais 7; saiu 06:30, 07:00, 07:45, 08:20, 09:05, 09:40 e mais 10"
+ },
+ {
+  "linha": "AL56",
+  "tipo": "horario",
+  "texto": "AL56 Saída do bairro, sábado: entrou 06:00, 07:00, 08:00, 09:00, 10:00, 11:00 e mais 8; saiu 06:05, 06:40, 07:15, 07:55, 08:35, 09:15 e mais 10"
+ },
+ {
+  "linha": "AL65",
+  "tipo": "horario",
+  "texto": "AL65 Saída da EPI Floresta, sábado: entrou 06:20, 08:00, 11:00, 15:00, 17:00, 18:00 e mais 2; saiu 06:15, 07:40, 08:20, 17:50, 18:45, 19:45 e mais 1"
+ },
+ {
+  "linha": "AL65",
+  "tipo": "horario",
+  "texto": "AL65 Saída do bairro, sábado: entrou 06:00, 06:40, 08:20, 11:20, 15:20, 17:20 e mais 2; saiu 05:50, 06:30, 08:00, 08:40, 18:10, 19:05 e mais 1"
+ },
+ {
+  "linha": "AL66",
+  "tipo": "horario",
+  "texto": "AL66 Saída da EPI Imigrante, sábado: entrou 06:05, 07:25, 08:40, 10:05, 11:25, 12:45 e mais 5; saiu 06:25, 07:05, 07:45, 08:30, 09:30, 10:30 e mais 7"
+ },
+ {
+  "linha": "AL66",
+  "tipo": "horario",
+  "texto": "AL66 Saída do bairro, sábado: entrou 06:20, 07:40, 08:55, 10:20, 11:40, 13:00 e mais 5; saiu 06:00, 06:40, 07:20, 08:00, 08:50, 09:50 e mais 7"
+ },
+ {
+  "linha": "AL69",
+  "tipo": "trajeto",
+  "texto": "AL69 Saída da EPI Floresta: saiu Rs-122, 3401-3593"
+ },
+ {
+  "linha": "AL69",
+  "tipo": "horario",
+  "texto": "AL69 Saída da EPI Floresta, sábado: entrou 07:05, 08:35, 10:05, 11:35, 13:05, 14:35 e mais 2; saiu 06:20, 07:10, 08:00, 09:00, 11:00, 13:10 e mais 4"
+ },
+ {
+  "linha": "AL69",
+  "tipo": "horario",
+  "texto": "AL69 Saída do bairro, sábado: entrou 07:20, 08:55, 10:25, 11:50, 13:25, 14:55 e mais 3; saiu 06:40, 07:30, 08:20, 09:20, 11:25, 13:35 e mais 4"
+ },
+ {
+  "linha": "AL83",
+  "tipo": "trajeto",
+  "texto": "AL83 Saída da EPI Imigrante: saiu Rua Stefano Vergani, 1850, Travessão Solferino, 54, Rua Travessão Solferino, 1019, Estrada Br122, 2087, Rua Angelina Michelon, 159, Rua Conde D'Eu, 1142"
+ },
+ {
+  "linha": "AL83",
+  "tipo": "horario",
+  "texto": "AL83 Saída do bairro, sábado: entrou 06:00, 07:00, 07:50, 08:40, 10:20, 11:15 e mais 11; saiu 05:40, 06:02, 06:30, 06:55, 07:15, 08:00 e mais 17"
+ },
+ {
+  "linha": "AL83",
+  "tipo": "horario",
+  "texto": "AL83 Saída da EPI Imigrante, sábado: entrou 05:40, 06:45, 07:30, 08:25, 10:05, 10:45 e mais 7; saiu 06:10, 06:35, 07:00, 07:35, 07:55, 08:35 e mais 14"
+ },
+ {
+  "linha": "AL97",
+  "tipo": "horario",
+  "texto": "AL97 Saída da EPI Imigrante, sábado: entrou 06:40, 08:05, 10:45, 12:05, 13:25, 16:05 e mais 2; saiu 06:10, 06:55, 07:40, 08:25, 10:35, 12:40 e mais 2"
+ },
+ {
+  "linha": "AL97",
+  "tipo": "horario",
+  "texto": "AL97 Saída do bairro, sábado: entrou 05:45, 07:00, 08:20, 11:00, 12:25, 13:45 e mais 2; saiu 05:50, 06:30, 07:15, 08:00, 08:45, 10:55 e mais 2"
+ },
+ {
+  "linha": "L02",
+  "tipo": "horario",
+  "texto": "L02 Saída de Ana Rech, sábado: entrou 06:30, 08:00, 09:15, 10:30, 11:45, 13:00 e mais 7; saiu 05:55, 06:35, 07:10, 07:45, 08:20, 08:55 e mais 15"
+ },
+ {
+  "linha": "L02",
+  "tipo": "horario",
+  "texto": "L02 Saída do Salgado Filho, sábado: entrou 05:30, 08:00, 09:15, 10:30, 11:45, 13:00 e mais 7; saiu 05:35, 06:05, 07:15, 07:45, 08:20, 08:55 e mais 16"
+ },
+ {
+  "linha": "L06",
+  "tipo": "horario",
+  "texto": "L06 Saída do bairro, sábado: entrou 07:30, 12:00, 13:30, 16:35, 18:05; saiu 06:20, 07:00, 08:00, 12:10, 15:10, 18:10"
+ },
+ {
+  "linha": "L06",
+  "tipo": "horario",
+  "texto": "L06 Saída do centro, sábado: entrou 08:45, 11:45, 13:15, 16:20, 17:50, 18:50; saiu 06:00, 06:40, 08:15, 11:40, 14:40, 17:40 e mais 1"
+ },
+ {
+  "linha": "L08",
+  "tipo": "horario",
+  "texto": "L08 Saída do bairro, sábado: entrou 06:30; saiu 06:25, 07:00, 12:00, 12:40"
+ },
+ {
+  "linha": "L08",
+  "tipo": "horario",
+  "texto": "L08 Saída do centro, sábado: saiu 06:40, 12:25, 18:30"
+ },
+ {
+  "linha": "L09",
+  "tipo": "horario",
+  "texto": "L09 Saída do bairro, sábado: entrou 06:45, 08:05, 13:00, 14:20, 16:20, 17:00; saiu 07:10, 08:00, 09:10, 12:10, 13:10, 15:20 e mais 3"
+ },
+ {
+  "linha": "L09",
+  "tipo": "horario",
+  "texto": "L09 Saída do centro, sábado: entrou 07:45, 09:40, 12:40, 13:40, 14:40, 16:40; saiu 05:40, 07:30, 08:20, 09:30, 10:20, 12:30 e mais 3"
+ },
+ {
+  "linha": "L11",
+  "tipo": "horario",
+  "texto": "L11 Saída do bairro, sábado: entrou 11:40, 13:00, 14:30, 19:00, 20:30; saiu 06:30, 07:45, 09:15, 11:20, 13:40, 19:50 e mais 1"
+ },
+ {
+  "linha": "L11",
+  "tipo": "horario",
+  "texto": "L11 Saída do centro, sábado: entrou 08:10, 09:40, 11:10, 12:40, 14:10, 15:40 e mais 4; saiu 07:10, 07:55, 08:40, 09:25, 10:10, 12:30 e mais 4"
+ },
+ {
+  "linha": "L12",
+  "tipo": "trajeto",
+  "texto": "L12 Saída do centro: saiu Rua Marechal Floriano, 710, Estação Moreira César, Rua Feijó Júnior, 647-673 - Soberana, Avenida Rio Branco, 476, Avenida Rio Branco, 617, Rua General Sampaio, 111 e mais 6"
+ },
+ {
+  "linha": "L12",
+  "tipo": "horario",
+  "texto": "L12 Saída do bairro, sábado: entrou 06:00, 07:05, 08:35, 10:05, 11:35, 13:05 e mais 5; saiu 05:55, 06:30, 07:30, 08:30, 10:00, 11:30 e mais 5"
+ },
+ {
+  "linha": "L12",
+  "tipo": "horario",
+  "texto": "L12 Saída do centro, sábado: entrou 06:35, 08:05, 09:35, 11:05, 12:35, 15:35 e mais 3; saiu 07:00, 07:50, 08:50, 10:20, 11:50, 16:20 e mais 3"
+ },
+ {
+  "linha": "L15",
+  "tipo": "horario",
+  "texto": "L15 Saída do bairro, sábado: saiu 06:00, 13:00"
+ },
+ {
+  "linha": "L15",
+  "tipo": "horario",
+  "texto": "L15 Saída do centro, sábado: saiu 05:40, 12:00"
+ },
+ {
+  "linha": "L16",
+  "tipo": "horario",
+  "texto": "L16 Saída do bairro, sábado: entrou 06:20, 07:10, 07:45, 08:35, 09:30, 10:35 e mais 10; saiu 06:00, 07:02, 07:47, 08:33, 09:33, 10:38 e mais 8"
+ },
+ {
+  "linha": "L16",
+  "tipo": "horario",
+  "texto": "L16 Saída do centro, sábado: entrou 05:50, 06:40, 09:10, 10:10, 11:10, 12:10 e mais 7; saiu 06:30, 08:55, 09:55, 11:00, 12:00, 13:30 e mais 5"
+ },
+ {
+  "linha": "L23",
+  "tipo": "horario",
+  "texto": "L23 Saída do bairro, sábado: entrou 10:00, 12:00, 13:50, 15:30, 17:10, 19:00; saiu 07:05, 08:55, 10:30, 11:30, 12:30, 14:00 e mais 5"
+ },
+ {
+  "linha": "L23",
+  "tipo": "horario",
+  "texto": "L23 Saída do centro, sábado: entrou 07:20, 09:30, 11:20, 13:20, 15:00, 16:45 e mais 1; saiu 06:30, 07:30, 08:30, 09:25, 10:55, 11:55 e mais 7"
+ },
+ {
+  "linha": "L25",
+  "tipo": "trajeto",
+  "texto": "L25 Saída do centro: entrou Avenida São Leopoldo, 5961; saiu Rua Marechal Floriano, 710, Estação Moreira César, Rua Feijó Júnior, 647-673 - Soberana, Avenida Rio Branco, 476, Avenida Rio Branco, 617, Rua General Sampaio, 111 e mais 6"
+ },
+ {
+  "linha": "L25",
+  "tipo": "horario",
+  "texto": "L25 Saída do bairro, sábado: entrou 06:10, 07:45, 09:15, 10:45, 12:20, 13:45 e mais 3; saiu 06:15, 07:10, 07:35, 08:50, 10:10, 11:30 e mais 5"
+ },
+ {
+  "linha": "L25",
+  "tipo": "horario",
+  "texto": "L25 Saída do centro, sábado: entrou 06:50, 08:35, 10:05, 11:35, 13:05, 14:35 e mais 3; saiu 06:40, 08:00, 09:20, 10:35, 11:55, 13:30 e mais 4"
+ },
+ {
+  "linha": "L26",
+  "tipo": "horario",
+  "texto": "L26 Saída do bairro, sábado: entrou 06:15, 08:15, 09:45, 11:15, 12:45, 14:15 e mais 1; saiu 08:00, 09:00, 10:20, 11:40, 13:40, 15:40 e mais 1"
+ },
+ {
+  "linha": "L26",
+  "tipo": "horario",
+  "texto": "L26 Saída do centro, sábado: entrou 06:30, 07:55, 09:25, 10:55, 12:25, 13:55 e mais 3; saiu 06:20, 07:25, 08:20, 09:20, 10:40, 12:00 e mais 7"
+ },
+ {
+  "linha": "L27",
+  "tipo": "horario",
+  "texto": "L27 Saída do bairro, sábado: entrou 07:40, 08:50, 10:00, 11:10, 12:20, 13:30 e mais 5; saiu 07:30, 08:30, 09:30, 10:30, 11:30, 13:00 e mais 5"
+ },
+ {
+  "linha": "L27",
+  "tipo": "horario",
+  "texto": "L27 Saída do centro, sábado: entrou 07:00, 08:10, 09:20, 10:30, 11:40, 12:50 e mais 6; saiu 06:55, 08:00, 09:00, 10:00, 11:00, 12:00 e mais 7"
+ },
+ {
+  "linha": "L29",
+  "tipo": "trajeto",
+  "texto": "L29 Saída do bairro: saiu Avenida Serrano Santo Antônio, 147"
+ },
+ {
+  "linha": "L29",
+  "tipo": "trajeto",
+  "texto": "L29 Saída do centro: saiu Rua Marechal Floriano, 905, Estação Catedral, Estação Guia Lopes, Praça Getúlio Vargas, 1375"
+ },
+ {
+  "linha": "L29",
+  "tipo": "horario",
+  "texto": "L29 Saída do bairro, sábado: entrou 05:50, 06:52, 07:25, 08:10, 09:20, 10:30 e mais 7; saiu 05:30, 06:00, 06:30, 07:00, 07:45, 08:20 e mais 14"
+ },
+ {
+  "linha": "L29",
+  "tipo": "horario",
+  "texto": "L29 Saída do centro, sábado: entrou 06:15, 06:45, 07:30, 08:40, 10:00, 11:00 e mais 6; saiu 06:20, 07:05, 07:20, 07:40, 08:30, 09:30 e mais 13"
+ },
+ {
+  "linha": "L30",
+  "tipo": "trajeto",
+  "texto": "L30 Saída do centro: saiu Estação Moreira César"
+ },
+ {
+  "linha": "L30",
+  "tipo": "horario",
+  "texto": "L30 Saída do bairro, sábado: entrou 07:10, 08:20, 10:40, 11:50, 14:10, 15:20 e mais 2; saiu 06:00, 07:05, 07:30, 08:00, 08:30, 09:00 e mais 8"
+ },
+ {
+  "linha": "L30",
+  "tipo": "horario",
+  "texto": "L30 Saída do centro, sábado: entrou 06:50, 08:45, 09:55, 11:05, 12:15, 14:40 e mais 5; saiu 06:25, 06:45, 08:00, 08:30, 09:00, 09:30 e mais 12"
+ },
+ {
+  "linha": "L33",
+  "tipo": "trajeto",
+  "texto": "L33 Saída do centro: saiu Rua Coronel Flores, 470, Estação Praça da Bandeira, Estação Catedral, Estação Guia Lopes, Praça Getúlio Vargas, 1375"
+ },
+ {
+  "linha": "L33",
+  "tipo": "horario",
+  "texto": "L33 Saída do bairro, sábado: entrou 06:35, 08:10, 09:50, 13:10, 15:00, 16:30 e mais 2; saiu 06:15, 07:00, 07:45, 08:30, 09:15, 10:00 e mais 7"
+ },
+ {
+  "linha": "L33",
+  "tipo": "horario",
+  "texto": "L33 Saída do centro, sábado: entrou 06:00, 09:20, 11:00, 12:40, 14:20, 16:00 e mais 2; saiu 06:50, 08:25, 09:10, 09:55, 10:40, 11:25 e mais 6"
+ },
+ {
+  "linha": "L34",
+  "tipo": "horario",
+  "texto": "L34 Saída do bairro, sábado: entrou 07:40, 08:50, 10:00, 11:10, 12:20, 13:30 e mais 5; saiu 07:30, 08:30, 09:30, 10:30, 11:30, 13:00 e mais 5"
+ },
+ {
+  "linha": "L34",
+  "tipo": "horario",
+  "texto": "L34 Saída do centro, sábado: entrou 06:50, 08:05, 09:15, 10:25, 11:35, 12:45 e mais 6; saiu 06:55, 08:00, 09:00, 10:00, 11:00, 12:00 e mais 7"
+ },
+ {
+  "linha": "L35",
+  "tipo": "horario",
+  "texto": "L35 Saída do bairro, sábado: saiu 09:10, 13:00"
+ },
+ {
+  "linha": "L35",
+  "tipo": "horario",
+  "texto": "L35 Saída do centro, sábado: entrou 20:45; saiu 08:50, 12:00"
+ },
+ {
+  "linha": "L37",
+  "tipo": "horario",
+  "texto": "L37 Saída do bairro, sábado: entrou 08:30; saiu 08:20"
+ },
+ {
+  "linha": "L37",
+  "tipo": "horario",
+  "texto": "L37 Saída do centro, sábado: entrou 06:40, 11:25, 18:30, 19:30; saiu 06:45, 11:30, 18:35, 19:35"
+ },
+ {
+  "linha": "L39",
+  "tipo": "horario",
+  "texto": "L39 Saída do bairro, sábado: entrou 06:15, 09:00, 10:30, 12:00, 13:30, 15:00 e mais 3; saiu 06:10, 08:45, 10:00, 11:15, 12:30, 14:20 e mais 3"
+ },
+ {
+  "linha": "L39",
+  "tipo": "horario",
+  "texto": "L39 Saída do centro, sábado: entrou 06:50, 08:00, 09:30, 11:00, 12:30, 14:00 e mais 5; saiu 06:45, 08:05, 09:20, 10:35, 11:50, 13:05 e mais 5"
+ },
+ {
+  "linha": "L40",
+  "tipo": "trajeto",
+  "texto": "L40 Saída do centro: saiu Rua Coronel Flores, 470, Estação Praça da Bandeira, Estação Catedral, Estação Guia Lopes, Praça Getúlio Vargas, 1375"
+ },
+ {
+  "linha": "L40",
+  "tipo": "horario",
+  "texto": "L40 Saída do bairro, sábado: saiu 06:15, 07:35, 08:55, 10:15, 12:05, 14:40 e mais 3"
+ },
+ {
+  "linha": "L40",
+  "tipo": "horario",
+  "texto": "L40 Saída do centro, sábado: entrou 06:00, 07:40, 09:20, 11:00, 12:40, 14:20 e mais 3; saiu 05:45, 06:50, 08:10, 09:25, 10:45, 12:35 e mais 4"
+ },
+ {
+  "linha": "L43",
+  "tipo": "trajeto",
+  "texto": "L43 Saída do centro: saiu Rua Marechal Floriano, 710, Estação Moreira César, Rua Feijó Júnior, 647-673 - Soberana, Avenida Rio Branco, 476, Avenida Rio Branco, 617, Rua General Sampaio, 111 e mais 6"
+ },
+ {
+  "linha": "L43",
+  "tipo": "horario",
+  "texto": "L43 Saída do bairro, sábado: entrou 07:45, 09:15, 10:45, 12:20, 13:45, 15:15 e mais 3; saiu 06:50, 07:35, 08:35, 09:55, 11:25, 13:25 e mais 5"
+ },
+ {
+  "linha": "L43",
+  "tipo": "horario",
+  "texto": "L43 Saída do centro, sábado: entrou 08:35, 10:05, 11:35, 13:05, 14:35, 16:05 e mais 2; saiu 08:00, 09:00, 10:20, 11:50, 13:50, 15:50 e mais 4"
+ },
+ {
+  "linha": "L45",
+  "tipo": "trajeto",
+  "texto": "L45 Saída do bairro: entrou Rua Das Muralhas, 101, Rodovia Rs-122 (Moreira César Ate Br-453), 3864"
+ },
+ {
+  "linha": "L45",
+  "tipo": "horario",
+  "texto": "L45 Saída do centro, sábado: entrou 06:55, 08:25, 10:00, 11:35, 13:10, 14:45 e mais 3; saiu 05:25, 06:30, 07:50, 09:10, 10:30, 11:50 e mais 5"
+ },
+ {
+  "linha": "L45",
+  "tipo": "horario",
+  "texto": "L45 Saída do bairro, sábado: entrou 06:00"
+ },
+ {
+  "linha": "L47",
+  "tipo": "trajeto",
+  "texto": "L47 Saída do bairro: entrou Rua Ernesto Zanrosso, 2716, Rua Professor Marcos Martini, 941, Rua Professor Marcos Martini, 700"
+ },
+ {
+  "linha": "L47",
+  "tipo": "trajeto",
+  "texto": "L47 Volta: entrou Estação Pompéia, Rua Coronel Flores, 290, Rua Vinte de Setembro, 2775, Rua Feijó Júnior, 224, Rua Matteo Gianella, 133, Rua Matteo Gianella, 461 e mais 31"
+ },
+ {
+  "linha": "L47",
+  "tipo": "horario",
+  "texto": "L47 Saída do bairro, sábado: entrou 07:30, 08:30, 13:40, 15:00, 16:30; saiu 07:20, 08:20, 14:35, 16:25"
+ },
+ {
+  "linha": "L47",
+  "tipo": "horario",
+  "texto": "L47 Saída do centro, sábado: entrou 06:40, 07:55, 09:00, 10:05, 11:25, 12:50 e mais 4; saiu 06:45, 07:50, 08:55, 10:10, 11:30, 12:55 e mais 3"
+ },
+ {
+  "linha": "L51",
+  "tipo": "trajeto",
+  "texto": "L51 Saída do centro: saiu Rua Marechal Floriano, 710, Estação Moreira César, Rua Feijó Júnior, 647-673 - Soberana, Avenida Rio Branco, 476, Avenida Rio Branco, 617, Rua General Sampaio, 111 e mais 6"
+ },
+ {
+  "linha": "L51",
+  "tipo": "horario",
+  "texto": "L51 Saída do bairro, sábado: entrou 07:05, 08:35, 10:05, 11:35, 13:05, 14:35 e mais 2; saiu 07:10, 08:20, 09:30, 10:40, 11:50, 13:25 e mais 3"
+ },
+ {
+  "linha": "L51",
+  "tipo": "horario",
+  "texto": "L51 Saída do centro, sábado: entrou 06:35, 08:05, 09:35, 11:05, 12:35, 14:05 e mais 3; saiu 06:25, 07:40, 08:50, 10:00, 11:10, 12:20 e mais 5"
+ },
+ {
+  "linha": "L52",
+  "tipo": "horario",
+  "texto": "L52 Saída do bairro, sábado: saiu 07:30, 12:00, 18:25"
+ },
+ {
+  "linha": "L52",
+  "tipo": "horario",
+  "texto": "L52 Saída do centro, sábado: saiu 07:00, 11:00, 17:35"
+ },
+ {
+  "linha": "L53",
+  "tipo": "horario",
+  "texto": "L53 Saída do bairro, sábado: entrou 07:00, 08:10, 10:30, 11:40, 12:50, 14:00 e mais 4; saiu 06:25, 06:55, 07:20, 07:50, 08:20, 08:50 e mais 8"
+ },
+ {
+  "linha": "L53",
+  "tipo": "horario",
+  "texto": "L53 Saída do centro, sábado: entrou 08:30, 09:40, 10:50, 12:05, 13:15, 14:20 e mais 5; saiu 06:00, 06:50, 07:45, 08:15, 08:45, 09:15 e mais 10"
+ },
+ {
+  "linha": "L57",
+  "tipo": "trajeto",
+  "texto": "L57 Saída do centro: saiu Rua Marechal Floriano, 905, Estação Catedral, Estação Guia Lopes"
+ },
+ {
+  "linha": "L57",
+  "tipo": "horario",
+  "texto": "L57 Saída do bairro, sábado: entrou 07:20, 08:30, 09:50, 11:10, 12:30, 13:50 e mais 5; saiu 05:30, 06:45, 07:30, 08:00, 08:40, 09:15 e mais 11"
+ },
+ {
+  "linha": "L57",
+  "tipo": "horario",
+  "texto": "L57 Saída do centro, sábado: entrou 08:05, 11:55, 13:15, 14:35, 15:55, 17:15 e mais 1; saiu 06:05, 07:20, 08:10, 08:40, 09:55, 11:20 e mais 8"
+ },
+ {
+  "linha": "L60",
+  "tipo": "horario",
+  "texto": "L60 Saída do bairro, sábado: entrou 06:00, 07:40, 09:15, 10:50, 12:25, 14:00 e mais 4; saiu 06:05, 07:25, 08:45, 10:05, 11:25, 13:15 e mais 5"
+ },
+ {
+  "linha": "L60",
+  "tipo": "horario",
+  "texto": "L60 Saída do centro, sábado: entrou 06:55, 08:25, 10:00, 11:35, 13:10, 14:45 e mais 3; saiu 05:25, 06:30, 07:50, 09:10, 10:30, 11:50 e mais 5"
+ },
+ {
+  "linha": "L64",
+  "tipo": "horario",
+  "texto": "L64 Saída do bairro, sábado: saiu 06:10, 07:10, 08:10, 10:00, 11:00, 12:00 e mais 4"
+ },
+ {
+  "linha": "L64",
+  "tipo": "horario",
+  "texto": "L64 Saída do centro, sábado: entrou 19:20; saiu 06:40, 07:35, 08:35, 09:25, 10:30, 11:30 e mais 5"
+ },
+ {
+  "linha": "L67",
+  "tipo": "trajeto",
+  "texto": "L67 Saída do bairro: saiu Rua Pixinguinha, 29-2031, Rua Atlântida, 3111, Rua Atlântida, 376, Rua Ana Constantina R Nunes, 87, Rua Josephino Moreira, 777, Avenida Doutor Assis Antônio Mariani, 1959 e mais 8"
+ },
+ {
+  "linha": "L67",
+  "tipo": "horario",
+  "texto": "L67 Saída do bairro, sábado: entrou 06:00, 07:05, 08:10, 09:10, 10:10, 11:10 e mais 9; saiu 05:55, 06:25, 07:00, 07:30, 08:00, 08:30 e mais 13"
+ },
+ {
+  "linha": "L67",
+  "tipo": "horario",
+  "texto": "L67 Saída do centro, sábado: entrou 07:35, 08:40, 09:40, 10:40, 11:40, 12:40 e mais 8; saiu 06:55, 07:30, 07:55, 08:35, 08:55, 09:30 e mais 14"
+ },
+ {
+  "linha": "L68",
+  "tipo": "horario",
+  "texto": "L68 Saída do bairro, sábado: saiu 07:15, 07:20, 08:40, 10:00, 10:05, 11:40 e mais 6"
+ },
+ {
+  "linha": "L68",
+  "tipo": "horario",
+  "texto": "L68 Saída do centro, sábado: entrou 15:25, 16:55, 18:35; saiu 07:40, 09:00, 12:00, 13:30, 16:30, 18:50 e mais 1"
+ },
+ {
+  "linha": "L70",
+  "tipo": "horario",
+  "texto": "L70 Saída do bairro, sábado: entrou 06:15, 09:00, 10:30, 12:00, 13:30, 15:00; saiu 06:10, 08:45, 10:00, 11:15, 12:30, 14:20 e mais 3"
+ },
+ {
+  "linha": "L70",
+  "tipo": "horario",
+  "texto": "L70 Saída do centro, sábado: entrou 09:30, 11:00, 12:30, 14:00, 15:30, 17:00 e mais 3; saiu 06:45, 08:05, 09:20, 10:35, 11:50, 13:05 e mais 5"
+ },
+ {
+  "linha": "L75",
+  "tipo": "horario",
+  "texto": "L75 Saída do bairro, sábado: saiu 07:00, 12:50"
+ },
+ {
+  "linha": "L75",
+  "tipo": "horario",
+  "texto": "L75 Saída do centro, sábado: saiu 12:10, 17:50"
+ },
+ {
+  "linha": "L77",
+  "tipo": "trajeto",
+  "texto": "L77 Saída do centro: saiu Rua Marechal Floriano, 905, Rua Marechal Floriano, 710, Estação Moreira César"
+ },
+ {
+  "linha": "L77",
+  "tipo": "horario",
+  "texto": "L77 Saída do bairro, sábado: entrou 06:10, 07:50, 11:45, 13:05, 15:45, 17:25 e mais 1; saiu 06:00, 07:00, 08:00, 10:00, 11:00, 12:40 e mais 5"
+ },
+ {
+  "linha": "L77",
+  "tipo": "horario",
+  "texto": "L77 Saída do centro, sábado: entrou 06:45, 08:15, 09:25, 12:15, 13:35, 16:15 e mais 1; saiu 06:40, 07:30, 08:30, 09:30, 10:30, 11:30 e mais 6"
+ },
+ {
+  "linha": "L84",
+  "tipo": "horario",
+  "texto": "L84 Saída do bairro, sábado: entrou 11:05, 12:15, 13:25, 14:35, 15:35, 16:35; saiu 11:25, 12:55, 14:25, 15:55"
+ },
+ {
+  "linha": "L84",
+  "tipo": "horario",
+  "texto": "L84 Saída do centro, sábado: entrou 11:35, 12:45, 13:55, 16:00, 17:00; saiu 11:55, 13:25, 16:25, 23:00"
+ },
+ {
+  "linha": "L85",
+  "tipo": "trajeto",
+  "texto": "L85 Saída do centro: saiu Osvaldo Sacchet, 970, Estrada do Imigrante, 3155, Rua Marechal Floriano, 905, Rua Marechal Floriano, 710, Estação Moreira César"
+ },
+ {
+  "linha": "L85",
+  "tipo": "horario",
+  "texto": "L85 Saída do bairro, sábado: entrou 06:50, 08:00, 09:00, 10:00, 11:00, 12:00 e mais 7; saiu 06:25, 06:55, 07:30, 08:05, 08:35, 09:10 e mais 12"
+ },
+ {
+  "linha": "L85",
+  "tipo": "horario",
+  "texto": "L85 Saída do centro, sábado: entrou 07:30, 08:30, 09:30, 10:30, 11:30, 13:30 e mais 4; saiu 07:00, 07:35, 08:10, 08:40, 09:10, 09:45 e mais 10"
+ },
+ {
+  "linha": "L93",
+  "tipo": "horario",
+  "texto": "L93 Saída do bairro, sábado: saiu 06:10, 07:10, 08:30, 09:50, 11:10, 12:30 e mais 5"
+ },
+ {
+  "linha": "L93",
+  "tipo": "horario",
+  "texto": "L93 Saída do centro, sábado: entrou 08:10, 10:10, 12:10, 13:10, 15:10, 16:10 e mais 3; saiu 06:35, 07:35, 08:55, 10:15, 11:35, 12:55 e mais 4"
+ },
+ {
+  "linha": "L94",
+  "tipo": "horario",
+  "texto": "L94 Saída do bairro, sábado: saiu 06:30, 13:25, 18:05"
+ },
+ {
+  "linha": "L94",
+  "tipo": "horario",
+  "texto": "L94 Saída do centro, sábado: saiu 13:00, 17:40, 21:00"
+ },
+ {
+  "linha": "L98",
+  "tipo": "horario",
+  "texto": "L98 Saída do bairro, sábado: entrou 06:30, 07:00, 10:00, 10:40, 13:30, 15:05 e mais 1; saiu 06:00, 07:40, 09:20, 11:00, 13:10, 15:20 e mais 2"
+ },
+ {
+  "linha": "L98",
+  "tipo": "horario",
+  "texto": "L98 Saída do centro, sábado: entrou 09:30, 10:20, 13:10, 14:45, 16:30; saiu 06:20, 08:05, 09:40, 11:20, 13:30, 15:40 e mais 1"
+ },
+ {
+  "linha": "L100",
+  "tipo": "trajeto",
+  "texto": "L100 Saída do centro: saiu Rua Bento Gonçalves, 2302, Rua Bento Gonçalves, 1916, Rua Vinte de Setembro, 2087"
+ },
+ {
+  "linha": "L100",
+  "tipo": "horario",
+  "texto": "L100 Saída do bairro, sábado: entrou 07:00, 09:00, 11:00, 13:00, 14:40, 16:20 e mais 1; saiu 06:00, 06:40, 07:30, 08:20, 09:10, 10:00 e mais 8"
+ },
+ {
+  "linha": "L100",
+  "tipo": "horario",
+  "texto": "L100 Saída do centro, sábado: entrou 08:20, 10:20, 12:25, 15:50, 17:30, 19:20; saiu 05:40, 07:00, 07:55, 08:45, 09:35, 10:25 e mais 7"
+ },
+ {
+  "linha": "L121",
+  "tipo": "horario",
+  "texto": "L121 Saída do bairro, sábado: entrou 05:50, 12:30, 14:00, 16:00, 17:55; saiu 06:00, 07:00, 08:00, 08:30, 09:30, 10:00 e mais 6"
+ },
+ {
+  "linha": "L121",
+  "tipo": "horario",
+  "texto": "L121 Saída do centro, sábado: entrou 07:05, 08:35, 10:35, 12:05, 13:35, 15:35 e mais 2; saiu 05:35, 06:30, 07:00, 07:30, 08:00, 08:30 e mais 10"
+ },
+ {
+  "linha": "LC20",
+  "tipo": "horario",
+  "texto": "LC20 Saída do bairro, sábado: entrou 07:00, 13:00, 14:05, 15:00, 16:00, 17:00 e mais 3; saiu 06:53, 07:06, 07:50, 08:42, 09:35, 10:35 e mais 11"
+ },
+ {
+  "linha": "LC20",
+  "tipo": "horario",
+  "texto": "LC20 Saída do centro, sábado: entrou 06:40, 07:40, 08:40, 09:40, 10:35, 11:35 e mais 7; saiu 06:26, 06:42, 07:23, 07:32, 08:15, 08:30 e mais 17"
+ },
+ {
+  "linha": "LC71",
+  "tipo": "horario",
+  "texto": "LC71 Saída da EPI Floresta, sábado: entrou 09:30, 11:00, 12:30, 14:00, 15:30, 17:00 e mais 2; saiu 09:10, 10:20, 11:30, 12:40, 14:10, 15:45 e mais 3"
+ },
+ {
+  "linha": "LC71",
+  "tipo": "horario",
+  "texto": "LC71 Saída da EPI Imigrante, sábado: entrou 10:10, 11:45, 14:45, 16:15, 17:45, 19:15 e mais 1; saiu 09:45, 10:55, 12:05, 14:50, 16:20, 17:55 e mais 2"
+ },
+ {
+  "linha": "LC72",
+  "tipo": "horario",
+  "texto": "LC72 Saída da EPI Floresta, sábado: entrou 07:45, 09:15, 10:45, 12:15, 13:45, 15:15 e mais 3; saiu 07:30, 08:45, 10:00, 12:00, 13:55, 15:50 e mais 3"
+ },
+ {
+  "linha": "LC72",
+  "tipo": "horario",
+  "texto": "LC72 Saída da EPI Imigrante, sábado: entrou 06:40, 08:10, 09:40, 11:10, 12:40, 14:10 e mais 3; saiu 06:35, 08:00, 09:15, 10:30, 12:25, 14:20 e mais 3"
+ },
+ {
+  "linha": "LC86",
+  "tipo": "horario",
+  "texto": "LC86 Saída da EPI Floresta, sábado: saiu 06:15, 07:25, 08:35, 11:05, 12:35, 14:05 e mais 3"
+ },
+ {
+  "linha": "LC86",
+  "tipo": "horario",
+  "texto": "LC86 Saída da EPI Imigrante, sábado: saiu 06:45, 07:55, 10:15, 11:35, 13:05, 15:55 e mais 3"
+ },
+ {
+  "linha": "LC88",
+  "tipo": "horario",
+  "texto": "LC88 Saída da EPI Imigrante, sábado: entrou 06:30, 08:40, 11:20, 12:40, 16:40, 17:10 e mais 2; saiu 06:35, 07:30, 10:05, 13:10, 17:35, 19:10"
+ },
+ {
+  "linha": "LC88",
+  "tipo": "horario",
+  "texto": "LC88 Saída da UCS - Bloco A, sábado: entrou 06:40, 08:50, 11:30, 12:50, 16:50, 17:20 e mais 2; saiu 06:45, 07:40, 10:15, 13:20, 17:45, 19:20"
+ },
+ {
+  "linha": "LI102",
+  "tipo": "horario",
+  "texto": "LI102 Saída do bairro, sábado: saiu 07:00"
+ },
+ {
+  "linha": "LI102",
+  "tipo": "horario",
+  "texto": "LI102 Saída do centro, sábado: saiu 17:00"
+ },
+ {
+  "linha": "LI104",
+  "tipo": "horario",
+  "texto": "LI104 Saída do bairro, sábado: saiu 07:30"
+ },
+ {
+  "linha": "LI107",
+  "tipo": "horario",
+  "texto": "LI107 Saída do bairro, sábado: saiu 07:25, 08:00, 13:15"
+ },
+ {
+  "linha": "LI107",
+  "tipo": "horario",
+  "texto": "LI107 Saída do centro, sábado: saiu 11:30, 16:00, 17:00"
+ },
+ {
+  "linha": "S1",
+  "tipo": "horario",
+  "texto": "S1 Saída de Ana Rech, sábado: saiu 07:00, 08:15, 08:50, 10:20, 10:50, 12:20 e mais 4"
+ },
+ {
+  "linha": "S1",
+  "tipo": "horario",
+  "texto": "S1 Saída do Shopping, sábado: saiu 07:15, 07:50, 09:20, 09:50, 11:20, 11:55 e mais 3"
+ },
+ {
+  "linha": "S2",
+  "tipo": "horario",
+  "texto": "S2 Saída da UCS, sábado: saiu 08:30, 10:30, 12:30, 14:30, 16:30, 18:30"
+ },
+ {
+  "linha": "S2",
+  "tipo": "horario",
+  "texto": "S2 Saída do Desvio Rizzo, sábado: saiu 07:30, 09:30, 11:30, 13:30, 15:30, 17:30"
+ },
+ {
+  "linha": "S2",
+  "tipo": "horario",
+  "texto": "S2 Saída do Shopping, sábado: saiu 07:40, 09:40, 11:40, 13:40, 15:40, 17:40 e mais 6"
+ },
+ {
+  "linha": "TR01",
+  "tipo": "horario",
+  "texto": "TR01 Saída da EPI Floresta, sábado: entrou 06:20, 06:45, 07:10, 07:35, 08:25, 08:50 e mais 20; saiu 06:12, 06:24, 06:36, 06:48, 07:00, 07:12 e mais 49"
+ },
+ {
+  "linha": "TR01",
+  "tipo": "horario",
+  "texto": "TR01 Saída da EPI Imigrante, sábado: entrou 06:20, 06:45, 07:10, 08:00, 08:25, 08:50 e mais 22; saiu 06:15, 06:30, 06:42, 06:54, 07:06, 07:18 e mais 51"
+ }
+]

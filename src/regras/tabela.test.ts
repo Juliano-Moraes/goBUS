@@ -30,3 +30,9 @@ test('linha que atravessa a cidade mostra as pontas na tabela geral e o sentido 
   const v = { ...p.viagens.v!, saidaDe: 'Saída de Ana Rech', origem: 'Ana Rech', fim: 'Salgado Filho' }, x = { ...p, viagens: { v } };
   expect([tabelaDaLinha(x, 'L09')!.blocos[0]!.titulo, tabelaDaLinha(x, 'L09', 'q')!.blocos[0]!.titulo]).toEqual(['Ana Rech → Salgado Filho', 'Saída bairro']);
 });
+test('hoje usa a tabela feita para a data, com o nome dela', () => {
+  const x = { ...p, partidas: [...p.partidas, { viagemId: 'v', saida: 36000, dias: d(4), tabela: '31/12 - Véspera de Ano-Novo' }] };
+  const em = (dia: string) => { const t = tabelaDaLinha(x, 'L09', undefined, dia)!, c = t.blocos[0]!.colunas; return [t.especial, c[0]!.tipo, c[0]!.horarios.map((h) => h.hora), c[1]!.horarios.map((h) => h.hora)]; };
+  expect(em('2026-12-31')).toEqual(['Véspera de Ano-Novo', 'hoje', ['10:00'], ['06:00', '07:00']]);
+  expect(em('2026-12-28')).toEqual([undefined, 'hoje', ['06:00', '07:00'], ['06:00', '07:00']]);
+});

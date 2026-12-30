@@ -1,5 +1,7 @@
 import type { Viagem } from '../dados/tipos.ts';
 import { diaEmCaxias } from './passagens.ts';
+import type { Lugar } from './perto.ts';
+import { recorte, type Coord } from './trajeto.ts';
 
 /** `proxima`: índice da próxima parada na viagem. `em`: hora da posição, em segundos desde a meia-noite. */
 export interface Veiculo { onibus: string; lat: number; lng: number; saida: number; proxima: number; atraso: number; em: number }
@@ -27,4 +29,14 @@ export function rodando(v: Viagem, saida: number, agora: Date): boolean {
 export function ateMim(v: Viagem, proxima: number, paradaId: string): number[] | null {
   const alvo = v.paradas.findIndex((q, i) => i >= proxima && q[0] === paradaId);
   return alvo < 0 ? null : Array.from({ length: alvo - proxima + 1 }, (_, i) => proxima + i);
+}
+/** Onde o ônibus deveria estar pela tabela, `t` segundos depois da saída. Serve só enquanto o GPS dele não chega. */
+export function posicaoPrevista(v: Viagem, paradas: Record<string, Lugar>, coords: Coord[], t: number): Lugar | null {
+  const i = v.paradas.findIndex((q, k) => k > 0 && t < q[1]);
+  if (t < 0 || i < 1) return null;
+  const a = v.paradas[i - 1]!, b = v.paradas[i]!, de = paradas[a[0]]!, ate = paradas[b[0]]!, c = recorte(coords, de, ate, [de, ate]);
+  const som = [0];
+  for (let k = 1; k < c.length; k++) som.push(som[k - 1]! + Math.hypot(c[k]![0] - c[k - 1]![0], c[k]![1] - c[k - 1]![1]));
+  const x = som.at(-1)! * ((t - a[1]) / (b[1] - a[1] || 1)), k = Math.max(1, som.findIndex((s) => s >= x)), f = (x - som[k - 1]!) / (som[k]! - som[k - 1]! || 1);
+  return { lng: c[k - 1]![0] + (c[k]![0] - c[k - 1]![0]) * f, lat: c[k - 1]![1] + (c[k]![1] - c[k - 1]![1]) * f };
 }
