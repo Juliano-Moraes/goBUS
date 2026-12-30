@@ -1,0 +1,15 @@
+# chave privada do certificado local
+.local/
+
+# recriados por comando
+node_modules/
+dist/
+
+# baixado de novo a cada atualizacao
+dados/bruto/
+dados/atualizacao.log
+
+.env
+.env.*
+*.key
+*.pem

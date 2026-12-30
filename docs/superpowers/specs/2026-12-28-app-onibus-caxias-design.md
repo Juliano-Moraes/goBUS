@@ -1,0 +1,242 @@
+# Projeto: app de ônibus de Caxias do Sul
+
+Data: 28/12/2026 · Dono: Juliano (JMTech) · Situação: aprovado em 28/12/2026
+Referência visual: `exemplos/tela-v4.html` (vale como modelo das telas)
+
+Itens marcados com **[proposta]** foram decididos por quem escreveu, não pelo Juliano. Podem ser trocados.
+
+## 1. Para que serve
+
+Quem anda de ônibus em Caxias abre o app e, sem digitar nada, vê as paradas perto dele, qual ônibus passa, em quantos minutos e se dá tempo de chegar.
+
+O site oficial mostra paradas numeradas, sem horário em cada uma. O Google Maps já faz origem e destino em Caxias. O nosso diferencial é a parada próxima, o ônibus ao vivo e o custo com integração.
+
+**Público:** pessoa leiga, com pressa, no celular. Se ela precisar de explicação para usar, a tela está errada.
+
+## 2. Objetivos
+
+1. Funcionar em app Android, app iPhone e site, com foco no app.
+2. Cobrir todas as linhas urbanas (as distritais ficam para depois).
+3. Mostrar a informação principal na primeira tela, sem cadastro.
+4. Planejar viagem com previsto, real e custo.
+
+**Fora da primeira versão:** cálculo de tarifa das linhas distritais (LI), compra de crédito, login, avisos no celular (push), propaganda.
+
+**O que faria o app fracassar, mesmo funcionando:**
+- mostrar horário errado como se fosse certo;
+- mandar a pessoa para o lado errado da rua ou para o sentido errado;
+- usar nome técnico que o passageiro não conhece;
+- demorar para abrir.
+
+## 3. Telas
+
+Três abas fixas: **Perto de mim**, **Horários**, **Planejar**. (Trocado em 28/12: o Juliano não achava onde ver o horário de uma linha qualquer.)
+
+### 3.1 Perto de mim (abre o app)
+- Mapa com a posição da pessoa, círculo de 300 m e até 5 paradas.
+- Cada parada tem cor e número iguais no mapa e na lista.
+- Botões "Todos", "Saída bairro" e "Saída centro". Ao filtrar, somem as paradas sem ônibus naquele sentido.
+- Por parada: os 5 próximos ônibus, todas as linhas juntas, por ordem de chegada. "Ver mais" abre todos até 3 horas.
+- Até 20 minutos: mostra os minutos e "dá tempo", "corra!" ou "não dá tempo". Acima disso: só o horário.
+- Sem parada em 300 m: mostra as mais próximas, com a distância em destaque.
+- "Abrir mapa" mostra também as paradas mais longe.
+
+### 3.2 Horários
+- Todas as linhas da cidade, sem depender de onde a pessoa está. Busca por número, nome, rua, bairro ou lugar, digitando ou falando. Enter abre a primeira.
+- Favoritas em cima. A busca continua lá ao voltar da tabela.
+- Na tabela de hoje: próximo horário em destaque, os que já saíram apagados, botão "Que horas passa perto de mim" e a hora em qualquer outra parada do trajeto.
+- O antigo "Por linha" (3 próximos horários de cada linha) virou o botão "Juntar os horários por linha" em Perto de mim.
+
+### 3.3 Detalhe da parada
+- Nome da parada (muitas têm só o endereço), distância e tempo a pé, linhas, sentido, destino, prefixo do ônibus quando houver, minutos e se dá tempo.
+
+### 3.4 Ônibus no mapa
+- Trajeto com todas as paradas; as que já passaram ficam cinza.
+- "Chega em X min", "Faltam N paradas até você" e a lista delas.
+- Se a posição tiver mais de 2 minutos, avisar "posição de X min atrás". **[proposta]**
+
+### 3.5 Planejar
+- De onde você sai (posição atual por padrão), para onde vai, sair às ou chegar até, como paga.
+- Até 3 opções, com no máximo 3 ônibus. **[proposta]**
+- Cada etapa com previsto e real. Etapa de ônibus que ainda não saiu aparece como estimativa.
+- Busca por nome de parada, endereço ou toque no mapa.
+
+**Pedido do Juliano, 28/12 (feito):**
+- Texto de cada parada na cor dela.
+- "Onde estou" completa enquanto digita, aceita voz, e depois o ponto é arrastado ou tocado no mapa, com as paradas e horários já na tela.
+- Planejar por voz: "quero ir para o Alfredo Jaconi, estou saindo do Desvio Rizzo". Vale bairro, rua, parada ou ponto conhecido (OpenStreetMap; apelidos em `dados/apelidos.json`).
+- Opções: chega primeiro, mais barato e menos caminhada. A pessoa escolhe.
+- Acompanhamento passo a passo, com aviso falado e vibração para descer. No navegador só funciona com a tela aberta; em segundo plano, só no app instalado (etapa 5).
+
+**Ônibus da volta atual (Juliano, 28/12, feito):** ao tocar numa linha ou horário cuja volta está acontecendo agora, abre direto o mapa com o ônibus andando. Fora da volta, abre a tabela.
+
+### 3.6 Tabela de horários (pedido do Juliano, 28/12)
+- Tabela completa de cada linha, separada por "Saída bairro" e "Saída centro" e por dias.
+- Pode mostrar a hora de saída ou **a hora na parada escolhida**.
+- Exportar em PDF e planilha. **[proposta]**
+- Botões: Dias úteis, Sábado, Domingo e Feriado. **Feriado usa o horário de domingo** (confirmado: a tabela de Natal é igual à de domingo nas 75 linhas).
+- Mostra o trajeto, parada por parada.
+- Traz a data da consulta, porque a fonte só descreve a semana atual.
+- Entra pela aba "Horários".
+- **Escolha (pedido do Juliano, 28/12):** a linha e a parada são digitadas em texto, e a parada também pode ser tocada no mapa. Dá para começar pela linha ou pela parada.
+- **Sempre filtrado pelo tipo do dia:** parada em que a linha não passa naquele dia não aparece na busca. No mapa fica vazada e não pode ser escolhida. Dia em que não passa fica desativado.
+
+### 3.7 Regras gerais
+- **Favoritas (★):** a próxima passagem de cada favorita vem primeiro. Ficam salvas no aparelho.
+- **Localização negada:** pedir endereço ou toque no mapa, com texto simples. Nunca tela vazia.
+- **Sem internet:** usar os horários salvos e avisar "sem internet: horários de tabela". **[proposta]**
+- Letra mínima de 14 px, botão com no mínimo 44 px, bom contraste, leitor de tela. **[proposta]**
+- Avisos oficiais (mudança de linha, frota de verão) aparecem numa faixa curta. A fonte já fornece. **[proposta]**
+
+## 4. Regras de negócio
+
+### 4.1 Sentido
+Sempre "Saída bairro" (vai para o Centro) ou "Saída centro" (vai para o bairro). Nunca o nome oficial.
+
+| Grupo | Quantas | Regra |
+|---|---|---|
+| Fonte já diz bairro/centro | 45 | usar direto |
+| Alimentadoras (AL) | 17 | saída da EPI vira "Saída centro", com o aviso "sai da EPI Imigrante" ou "sai da EPI Floresta" |
+| Atravessam a cidade ou têm outro nome (L02, LC71 a LC74, LC86, LC88, LI103, S1 a S3, T1, T2, TR01) | 14 | pela parada: se o ônibus ainda vai chegar ao Centro, "Saída bairro"; se já passou, "Saída centro" |
+
+- Alimentadora no sentido bairro vai até a EPI, não até o Centro: mostrar "vai para a EPI Imigrante" (ou Floresta).
+- O ponto de referência do Centro é a Praça Dante Alighieri. **[proposta]**
+- Linha que não passa pelo Centro (LC71, LC72, LC88, T1, T2 e parte da S2): mostrar **origem → destino** e o trajeto (Juliano, 28/12). É detectada pela distância: nenhuma parada a menos de 1 km da praça.
+- Na tabela geral, linha que atravessa a cidade (L02, TR01...) também usa origem → destino.
+
+### 4.2 Dá tempo?
+- Tempo a pé = distância em linha reta × 1,3, a 75 m por minuto, arredondado para cima. **[proposta]** Caminho exato pelas ruas fica para uma versão seguinte.
+- Ônibus chega antes da pessoa: "não dá tempo". Folga menor que 2 min: "corra!". Senão: "dá tempo". **[proposta]**
+
+### 4.3 Previsto e real
+- **Previsto:** horário de tabela. **Real:** estimativa com o ônibus na rua.
+- **Pendência técnica:** no Centro, a fonte dá dois valores para a mesma passagem. Exemplo: L02 das 10:30 na Guia Lopes, 10:45 pela soma (saída + tempo até a parada) e 10:49 pela consulta da parada. A etapa 1 mede qual acerta mais, comparando com ônibus ao vivo.
+- **Medido em 28/12 (35 passagens, 10 linhas, perto do meio-dia, região central):** a consulta da parada errou 158 s em média e a tabela, 251 s; a consulta foi melhor em 30 das 35. As listas usam a consulta quando existe e a tabela no resto. Amostra de um dia só: repetir em horário de pico e nos bairros.
+
+### Trocar de lugar pelo mapa (Juliano, 28/12)
+
+- No topo da tela: o lugar que está sendo visto e o botão verde "Trocar lugar".
+- Todas as paradas do dia ficam sempre no mapa. Ao arrastar e soltar, a lista passa a ser a das paradas do meio do mapa, com o nome do bairro mais próximo. Movimento de menos de 80 m não troca o lugar.
+- Vendo outro lugar, a posição real continua em azul e aparece "Voltar para onde estou".
+- O Planejar sai da posição real da pessoa, não do lugar que ela está olhando.
+
+### Ver o ônibus no mapa (Juliano, 28/12)
+
+- Toda viagem que já está na rua tem botão largo: cheio, com "ônibus previsto" e o número (sempre "previsto", porque pode mudar), quando a fonte confirma a posição; só contorno ("Ver no mapa") quando sabemos pela tabela.
+- Lista de paradas viva (Juliano, 28/12): as que passaram riscadas com ✓ (só as 3 últimas, o resto atrás de um botão), a próxima em destaque, as outras com hora prevista.
+- Tocar numa parada do mapa grifa ela na lista e mostra o nome no mapa; tocar na lista mostra ela no mapa (Juliano, 28/12). Tocar de novo na lista desmarca. No celular o mapa fica preso em cima enquanto houver parada marcada.
+- No mapa: ônibus, trecho dele até a parada em destaque (o resto da linha apagado), paradas do trecho, "Você" no ponto azul, caminho a pé e a parada marcada "Embarque". "Ver tudo" reenquadra.
+
+### Escolha das rotas e mapa limpo (Juliano, 28/12)
+
+- A primeira opção é a "Melhor opção": pesa hora de chegada, caminhada, preço e trocas. As outras só aparecem se ganharem dela: 5 min antes, mais barata ou 300 m a menos a pé.
+- A busca também roda sem os seletivos e sem cada linha usada, para o caminho integrado não ficar escondido.
+- Com rota definida, o mapa mostra só o trajeto, onde pegar cada ônibus e onde descer.
+- Posição do ônibus: hora exata e há quanto tempo. Medido em 28/12: a fonte atualiza a cada 60 s (amostra de 3 ônibus).
+
+### Computador (Juliano, 28/12)
+
+A partir de 900 px: menu em cima, mapa parado à esquerda, lista rolando à direita. A rodinha nunca dá zoom no mapa (prendia a página); o zoom fica nos botões + e −. Testar sempre celular e computador.
+
+### L109 Circular Rodoviária/Fórum
+
+Em 28/12/2026 não está na lista da fonte nem na matriz. Planilha de 01/09/2026: terça a sexta, sai do Fórum de hora em hora das 7h às 19h; passa na Rua Coronel Flores, 470 (perto da Estação Cel. Flores do TR01) e na Rua Ernesto Alves, 1402 (180 m do Jaconi). Parada, confirmado pelo Juliano em 28/12. Não colocar com dado antigo; se voltar à fonte, entra sozinha. Falta saber se integra.
+
+### 4.4 Tarifas (site oficial, Decreto 24.025 de 29/12/2025)
+
+**O app pergunta como a pessoa vai pagar** (Juliano, 28/12), porque o valor muda. Sem opção pré-marcada; a escolha fica guardada no aparelho e pode ser trocada. O passo a passo mostra o preço em cada forma. Distrital: só a soma dos valores, sem calcular integração, até ele trazer a regra correta.
+
+| Forma | Urbana |
+|---|---|
+| Cartão Caxias Urbano | R$ 6,50 |
+| Vale-transporte | R$ 8,30 |
+| Estudante | R$ 4,50 |
+| Dinheiro, crédito ou débito | R$ 9,00 |
+
+Distritais (caxiasurbano.com.br/tarifas-descontos): cartão e vale-transporte R$ 12,00; estudante R$ 9,00. Em dinheiro, crédito ou débito: Loreto e Fazenda Souza R$ 18,00; Santa Lúcia do Piaí R$ 21,80; Vila Oliva R$ 27,00; São Jorge da Mulada R$ 31,50. Integração de urbana com distrital: **em aberto**. O Juliano vai confirmar a regra; até lá o app só mostra o valor de cada passagem, sem descontar integração.
+
+Seletivo (S1, S2, S3): R$ 9,00, sem integração. Valores ficam em arquivo com data de validade, porque costumam mudar na virada do ano.
+
+### 4.5 Integração (matriz oficial, 12/2026)
+Só com o cartão, até 3 ônibus pagando uma tarifa.
+
+- **Em 60 minutos:** integração com integração (não na mesma linha); comum com integração; alimentadora com integração (exceto TR01); AL66 com L98; catraca da EPI com integração (exceto LC88 e TR01); catraca da EPI com comum.
+- **Em 120 minutos:** L52 com L29, L57 e L02; distritais com todas (segunda fase).
+- **Não integra:** comum com alimentadora.
+- **Grupo integração:** TR01, L02, LC20, LC71, LC72, LC73, LC74, LC86, LC88.
+
+**Dentro da EPI a troca não tem cobrança** (Juliano, 28/12): vale para qualquer forma de pagamento.
+
+**Catraca da EPI:** quem entra a pé na EPI passa o cartão na catraca. A catraca integra com as comuns e com o grupo integração (exceto LC88 e TR01), mas não com alimentadora.
+
+**O que não está na lista não integra** (matriz enviada pelo Juliano em 28/12): comum com comum, alimentadora com alimentadora e T1/T2, salvo com distrital. Depois de uma troca dentro da EPI, vale o último lugar onde o cartão foi passado (Juliano, 28/12).
+
+O prazo é contado do primeiro embarque (Juliano, 28/12: AL46 às 13:08 vale até 14:08).
+
+### 4.6 Tudo muda (Juliano, 28/12)
+Trajetos, horários, linhas e feriados mudam por determinação. Por isso:
+- a coleta roda todo dia e compara com a anterior;
+- a lista de mudanças diz o que entrou e saiu, por linha: horário, trajeto, linha nova ou retirada;
+- as mudanças das linhas favoritas aparecem para a pessoa. **[proposta]**
+- feriados com horário de domingo: nacionais, Sexta-feira Santa, Páscoa, Corpus Christi, Caravaggio (26/05) e 20 de Setembro (Juliano, 28/12);
+- a tabela feita para uma data específica tem prioridade sobre a regra geral;
+- nenhuma linha, parada ou regra de sentido fica escrita à mão no app.
+
+## 5. Caminhos considerados
+
+| Caminho | Prós e contras |
+|---|---|
+| **1. Um projeto que vira site e app (escolhido pelo Juliano)** | um ajuste vale para todos; mapa um pouco menos fluido |
+| 2. App nativo em Flutter + site | mais fluido; mais trabalho e site pesado |
+| 3. Só site instalável | mais rápido; difícil de instalar para o público leigo |
+
+## 6. Como será construído
+
+Tecnologias **[proposta]**: TypeScript, React com Vite, MapLibre com mapa OpenFreeMap, Capacitor para Android e iPhone, testes com Vitest.
+
+```
+Fonte (Bus2) ──► Coletor (1x por dia) ──► Pacote de dados ──► App e site
+      └────────► Servidor (ao vivo, com cache) ─────────────────►┘
+```
+
+- **Coletor:** baixa linhas, horários, paradas e trajetos com 1 segundo entre chamadas. Confere o resultado e só então publica. Se vier incompleto, mantém o pacote anterior e avisa.
+- **Pacote de dados:** linhas, viagens, paradas, tempos, dias da semana, validade e exceções. Fica salvo no aparelho, para abrir rápido e funcionar sem internet.
+- **Servidor:** repassa passagens por parada (cache de 30 s), veículos (15 s) e avisos (5 min). Muitas pessoas na mesma parada geram uma chamada só à fonte.
+- **Planejador:** roda no aparelho com o pacote de dados e busca o ao vivo só das opções mostradas.
+- **Regras:** sentido, "dá tempo" e tarifa ficam em módulos separados das telas, cada um com testes.
+
+Cuidados com a fonte:
+- **a tabela vale só para a semana atual.** Em 28/12 a "sexta-feira" era a tabela de Natal, com validade falsa de um ano. O coletor roda todo dia e o pacote vence em 2 dias. Vencido, o app avisa que o horário pode ter mudado;
+- a consulta por parada devolve no máximo 6 horários por viagem; completar com a tabela para fechar 3 horas;
+- LI103 veio sem horários;
+- L109, do primeiro exemplo, não está na lista atual;
+- a cada consulta, a fonte pode mudar o formato: validar tudo que chega.
+
+Endereços: `https://cdn.bus2.studio/api/` com `routes?project_hash=230tf`, `timetable?v=2&route_hash=`, `trip-details?v=2&trip_hash=`, `departures?origin=web&stop_hash=`, `vehicles?origin=web&trip_hash=`, `alerts?project_hash=230tf`.
+
+**Privacidade:** a posição da pessoa não é guardada nem enviada ao nosso servidor. O app escolhe as paradas no próprio aparelho e pede só os horários delas. A busca de endereço envia apenas o texto digitado.
+
+## 7. Etapas
+
+Cada etapa termina com algo para o Juliano testar no celular. Um teste por vez.
+
+1. **Dados:** coletor, pacote com todas as linhas, regra de sentido e medição do previsto x real.
+2. **Por parada e Por linha:** telas funcionando com a posição real da pessoa.
+3. **Ônibus no mapa.**
+4. **Planejar**, com custo e integração.
+5. **Apps:** Android e iPhone, ícone, nome, publicação.
+
+## 8. Como saber que ficou pronto
+
+- Todas as linhas com horário na fonte aparecem no app, ou estão numa lista de exceções explicada.
+- 20 passagens conferidas com o site oficial, sem divergência sem explicação.
+- Sentido conferido pelo Juliano nas 14 linhas especiais.
+- Todos os pares da matriz de integração cobertos por teste.
+- 5 pessoas que não conhecem o app descobrem sozinhas o próximo ônibus em até 10 segundos. **[proposta]**
+
+## 9. Antes de publicar
+
+- Autorização da Visate/Bus2 para usar os dados.
+- Nome e marca próprios, sem parecer o app oficial.
+- Contas de desenvolvedor na Google Play e na App Store. O iPhone exige um Mac ou serviço de compilação na nuvem.
+- Hospedagem do servidor (a escolher na etapa 5; antes disso tudo roda localmente).

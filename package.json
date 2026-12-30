@@ -1,0 +1,34 @@
+{
+  "name": "roteirizador",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "coletar": "node scripts/coletar.ts",
+    "atualizar": "node scripts/coletar.ts && node scripts/montar.ts",
+    "montar": "node scripts/montar.ts",
+    "conferir": "node scripts/conferir.ts",
+    "medir": "node scripts/medir.ts",
+    "test": "vitest run",
+    "tipos": "tsc --noEmit",
+    "construir": "vite build",
+    "app": "vite build && node src/servidor/servidor.ts",
+    "lugares": "node scripts/lugares.ts",
+    "provar-rotas": "node scripts/provar-rotas.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "maplibre-gl": "^6.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

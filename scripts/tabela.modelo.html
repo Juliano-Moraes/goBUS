@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exemplo · Tabela de horários</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#17211d;font:500 16px/1.35 Barlow,sans-serif}main{max-width:760px;margin:auto;padding:16px}
+label,.per{display:block;font-weight:700;font-size:17px;margin:0 0 4px}.campo{position:relative;margin-bottom:14px}
+input{display:block;width:100%;font:500 18px Barlow,sans-serif;padding:13px 48px 13px 14px;border:2px solid #c5cfc9;border-radius:12px;background:#fff;color:inherit}input.ok{border-color:#0b6b4f;background:#e3f1ec;font-weight:600}
+.x{position:absolute;right:4px;bottom:3px;width:46px;height:46px;border:0;background:none;font-size:26px;line-height:1;color:#5c6963;cursor:pointer}.x[hidden]{display:none}
+.sug{position:absolute;z-index:1000;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid #c5cfc9;border-radius:12px;max-height:320px;overflow:auto;box-shadow:0 8px 24px #0003}.sug[hidden]{display:none}
+.sug li{padding:11px 10px;border-radius:8px;cursor:pointer;display:flex;gap:10px;align-items:center}.sug li.at,.sug li:hover{background:#e3f1ec}.sug small{color:#5c6963;display:block}.sug .nada{color:#5c6963;cursor:default;background:none}
+.l{font:700 17px 'Barlow Condensed';background:#17211d;color:#fff;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.bts{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.bts button,.acoes button{font:600 16px/1.2 Barlow,sans-serif;min-height:50px;border-radius:12px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f;padding:4px 10px;cursor:pointer;flex:1}.bts button.on{background:#0b6b4f;color:#fff}.bts button:disabled{border:2px dashed #98a39d;color:#5c6963;background:none;cursor:default}.bts small{display:block;font-weight:500;font-size:13px}.acoes{display:flex;gap:8px;margin:6px 0 16px}
+#mapa{height:340px;border-radius:14px;border:1px solid #c5cfc9;z-index:0}.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#46534d;margin:6px 0 18px}.leg i{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid #0b6b4f;background:#0b6b4f;vertical-align:-2px;margin-right:6px}.leg .v{background:#fff;border:2px dashed #7b8881}.leg .e{background:#b0175a;border-color:#b0175a}
+h1{font-size:24px;margin:0 0 2px;display:flex;gap:10px;align-items:center}.cod{font:700 24px 'Barlow Condensed';background:#17211d;color:#fff;border-radius:8px;padding:2px 10px}.sub{color:#5c6963;margin:0 0 14px}
+.dia,details,.dica{background:#fff;border:1px solid #dfe5e1;border-radius:14px;padding:12px;margin-bottom:12px;break-inside:avoid}.dia h3{margin:0 0 8px;font-size:18px}.hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}.h{font:600 20px 'Barlow Condensed';background:#17211d;color:#ffb52e;border-radius:6px;text-align:center;padding:4px 0;font-variant-numeric:tabular-nums}
+summary{font-weight:700;font-size:18px;cursor:pointer;min-height:28px}details ol{margin:8px 0 14px;padding-left:28px}details li{padding:3px 0}.via{font-weight:600;margin:10px 0 0}.so-papel{display:none}.nota{font-size:14px;color:#5c6963}:focus-visible{outline:3px solid #ffb52e;outline-offset:1px}
+@media print{body{background:#fff}.tela{display:none!important}.so-papel{display:block}.h{background:#fff;color:#000;border:1px solid #999}main{max-width:none;padding:0}.cod{color:#000;background:#fff;border:2px solid #000}h2{break-after:avoid}}
+</style></head><body><main><div class="tela">
+<p class="per">Que dia?</p><div class="bts" id="dias"></div>
+<div class="campo"><label for="il">Qual linha?</label><input id="il" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sl" placeholder="Digite o número ou o nome. Ex.: 25"><button class="x" id="xl" aria-label="Limpar linha">×</button><ul class="sug" id="sl" role="listbox" hidden></ul></div>
+<div class="campo"><label for="ip">Qual parada?</label><input id="ip" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sp" placeholder="Digite a rua, ou toque no mapa"><button class="x" id="xp" aria-label="Limpar parada">×</button><ul class="sug" id="sp" role="listbox" hidden></ul></div>
+<div id="mapa"></div><p class="leg" id="leg"></p></div>
+<div id="t" aria-live="polite"></div>
+<div class="acoes tela" id="ac"><button onclick="print()">Salvar em PDF ou imprimir</button><button onclick="planilha()">Baixar planilha</button></div>
+<p class="nota tela">Exemplo com dados reais. Os horários podem mudar: confira a data da atualização.</p></main><script>
+const P=/*PACOTE*/;
+/*REGRAS*/
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NO={util:'nos dias úteis',sabado:'no sábado',domingo:'no domingo',feriado:'no feriado'},PASSA=Object.fromEntries(TIPOS.map(t=>[t,linhasPorParada(P,t)]));
+let dia=tipoDoDia(new Date(Date.now()-108e5).toISOString().slice(0,10)),lin=null,par=null,sen=null,T=null;
+const passa=(id,d=dia,l=lin)=>{const s=PASSA[d].get(id);return !!s&&(!l||s.has(l))};
+const roda=(l,d=dia)=>{for(const s of PASSA[d].values())if(s.has(l))return true;return false};
+const daLinha={};for(const v of Object.values(P.viagens)){const c=P.linhas.find(l=>l.id===v.linhaId).codigo;(daLinha[c]??=new Set);for(const q of v.paradas)daLinha[c].add(q[0])}
+// sentido de cada parada na linha, para separar os dois lados da rua com o mesmo nome
+function lado(id){const s=new Set;for(const v of Object.values(P.viagens)){if(lin&&P.linhas.find(l=>l.id===v.linhaId).codigo!==lin)continue;for(const q of v.paradas)if(q[0]===id)s.add(q[2]==='direto'?v.origem+' → '+v.fim:q[2]==='bairro'?'Saída bairro':'Saída centro')}return[...s].slice(0,2).join(' e ')}
+function campo(inp,ul,itens,nome,html,escolher){let L=[],at=-1;const fecha=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false')};
+ const pinta=()=>{L=procurar(inp.classList.contains('ok')?'':inp.value,itens(),nome,40);at=L.length&&inp.value?0:-1;ul.innerHTML=L.length?L.map((x,i)=>'<li role="option" data-i="'+i+'" class="'+(i===at?'at':'')+'">'+html(x)+'</li>').join(''):'<li class="nada">Nada encontrado '+NO[dia]+'.</li>';ul.hidden=false;ul.scrollTop=0;inp.setAttribute('aria-expanded','true')};
+ inp.onfocus=()=>{inp.select();pinta()};inp.oninput=()=>{inp.classList.remove('ok');pinta()};inp.onblur=()=>setTimeout(()=>{fecha();campos()},150);
+ ul.onmousedown=e=>{e.preventDefault();const li=e.target.closest('[data-i]');if(li){escolher(L[+li.dataset.i]);fecha();inp.blur()}};
+ inp.onkeydown=e=>{if(e.key==='Enter'&&L[at]){e.preventDefault();escolher(L[at]);fecha();inp.blur()}else if(e.key==='Escape')inp.blur();else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=Math.max(0,Math.min(L.length-1,at+(e.key==='ArrowDown'?1:-1)));[...ul.children].forEach((c,i)=>c.classList.toggle('at',i===at));ul.children[at]?.scrollIntoView({block:'nearest'})}}}
+const nomeL=l=>l.codigo+' '+l.nome,PAR=Object.values(P.paradas);
+campo($('il'),$('sl'),()=>P.linhas.filter(l=>par?passa(par,dia,l.codigo):roda(l.codigo)),nomeL,l=>'<span class="l">'+l.codigo+'</span>'+esc(l.nome),l=>escolheLinha(l.codigo));
+campo($('ip'),$('sp'),()=>PAR.filter(q=>passa(q.id)),q=>q.nome,q=>'<span>'+esc(q.nome)+'<small>'+(lin?esc(lado(q.id)):'Linhas: '+[...PASSA[dia].get(q.id)].slice(0,8).join(', '))+'</small></span>',q=>escolheParada(q.id));
+function escolheLinha(c){lin=c;sen=null;if(par&&!passa(par))par=null;ver(true)}
+function escolheParada(id){if(!passa(id))return;par=id;ver(false)}
+$('xl').onclick=()=>{lin=null;sen=null;ver(true)};$('xp').onclick=()=>{par=null;ver(true)};
+function campos(){const l=P.linhas.find(x=>x.codigo===lin);$('il').value=l?l.codigo+' · '+l.nome:'';$('il').classList.toggle('ok',!!l);$('xl').hidden=!l;$('ip').value=par?P.paradas[par].nome:'';$('ip').classList.toggle('ok',!!par);$('xp').hidden=!par}
+const map=L.map('mapa',{maxZoom:18,zoomAnimation:false,preferCanvas:true}).setView([-29.168,-51.1794],15);map.attributionControl.setPrefix(false);L.maplibreGL({style:'https://tiles.openfreemap.org/styles/bright',attribution:'OpenFreeMap © OpenMapTiles, dados OpenStreetMap'}).addTo(map);
+const cam=L.layerGroup().addTo(map);
+const linhaNoMapa=s=>{let i=0,a=0,b=0,r=[];while(i<s.length){for(const k of[0,1]){let sh=0,v=0,c;do{c=s.charCodeAt(i++)-63;v|=(c&31)<<sh;sh+=5}while(c>=32);const d=v&1?~(v>>1):v>>1;k?b+=d:a+=d}r.push([a/1e5,b/1e5])}return r};
+function desenha(ajusta){cam.clearLayers();const ids=lin?[...daLinha[lin]]:PAR.map(q=>q.id);
+ if(lin){const vs=new Set(T?T.blocos.filter(b=>b.titulo===sen).flatMap(b=>b.trajetos.map(t=>t.nome)):[]),id=P.linhas.find(l=>l.codigo===lin).id;for(const v of Object.values(P.viagens))if(v.linhaId===id&&vs.has(v.destino)&&v.paradas.some(q=>passa(q[0])))L.polyline(linhaNoMapa(v.trajeto),{color:'#0b6b4f',weight:4,opacity:.45,interactive:false}).addTo(cam)}
+ if(ajusta&&lin)map.fitBounds(L.latLngBounds(ids.filter(i=>passa(i)).map(i=>[P.paradas[i].lat,P.paradas[i].lng])),{padding:[24,24]});if(par&&!ajusta&&!map.getBounds().contains([P.paradas[par].lat,P.paradas[par].lng]))map.setView([P.paradas[par].lat,P.paradas[par].lng],16);
+ const z=map.getZoom(),vis=map.getBounds().pad(.1);$('leg').innerHTML=!lin&&z<14?'Aproxime o mapa para ver as paradas.':'<span><i></i>Passa '+NO[dia]+'</span><span><i class="v"></i>Não passa '+NO[dia]+'</span>'+(par?'<span><i class="e"></i>Sua parada</span>':'');if(!lin&&z<14)return;
+ const ord=ids.filter(i=>vis.contains([P.paradas[i].lat,P.paradas[i].lng])).sort((a,b)=>passa(a)-passa(b)||(a===par)-(b===par));
+ for(const i of ord){const q=P.paradas[i],ok=passa(i),eu=i===par;L.circleMarker([q.lat,q.lng],eu?{radius:12,color:'#fff',weight:3,fillColor:'#b0175a',fillOpacity:1}:ok?{radius:z<14?5:8,color:'#fff',weight:2,fillColor:'#0b6b4f',fillOpacity:1}:{radius:z<14?4:7,color:'#7b8881',weight:2,dashArray:'3 3',fillColor:'#fff',fillOpacity:.9}).bindTooltip(esc(q.nome)+(ok?'':'<br><b>Não passa '+NO[dia]+'</b>')).on('click',()=>ok&&escolheParada(i)).addTo(cam)}}
+map.on('moveend',()=>desenha(false));
+const sub=b=>/bairro|centro/i.test(b.saidaDe)||b.titulo.includes('→')?'':esc(b.saidaDe);
+const bloco=b=>'<h2 class="so-papel">'+esc(b.titulo)+'</h2>'+(sub(b)?'<p class="sub">'+sub(b)+'</p>':'')+b.colunas.filter(c=>c.horarios.length).map(c=>'<section class="dia '+(c.tipo===dia?'':'so-papel')+'"><h3>'+c.dias+(c.tipo==='feriado'?' (horário de domingo)':'')+'</h3><div class="hs">'+c.horarios.map(h=>'<span class="h" title="'+esc(h.destino)+'">'+h.hora+'</span>').join('')+'</div></section>').join('')+'<details class="tela"><summary>Ver o trajeto</summary>'+b.trajetos.map(t=>'<p class="via">'+esc(t.nome)+'</p><ol>'+t.paradas.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ol>').join('')+'</details>';
+function ver(ajusta){campos();
+ $('dias').innerHTML=TIPOS.map(t=>{const ok=par?passa(par,t):!lin||roda(lin,t);return'<button '+(ok?'':'disabled ')+'class="'+(t===dia?'on':'')+'" aria-pressed="'+(t===dia)+'" onclick="dia=\''+t+'\';ver(false)">'+NOME_DIA[t]+(ok?'':'<small>não passa</small>')+'</button>'}).join('');
+ $('ac').hidden=!lin;$('ac').style.display=lin?'':'none';T=lin?tabelaDaLinha(P,lin,par||undefined):null;
+ if(!lin)$('t').innerHTML=par?'<div class="dica"><p class="per">Linhas que passam aqui '+NO[dia]+'</p><div class="bts" style="margin:8px 0 0">'+P.linhas.filter(l=>passa(par,dia,l.codigo)).map(l=>'<button onclick="escolheLinha(\''+l.codigo+'\')"><span class="l">'+l.codigo+'</span><small>'+esc(l.nome)+'</small></button>').join('')+'</div></div>':'<p class="dica">Escolha a linha ou a parada para ver os horários.</p>';
+ else{const tem=[...new Set(T.blocos.filter(b=>b.colunas.find(c=>c.tipo===dia).horarios.length).map(b=>b.titulo))].sort();if(!tem.includes(sen))sen=tem[0];
+  $('t').innerHTML='<h1><span class="cod">'+T.codigo+'</span>'+esc(T.nome)+'</h1><p class="sub">'+(T.parada?'Horários na parada '+esc(T.parada):'Horários de saída do ponto inicial')+' · atualizado em '+T.coletadoEm.split('-').reverse().join('/')+'</p><div class="bts tela">'+tem.map((x,i)=>'<button class="'+(x===sen?'on':'')+'" aria-pressed="'+(x===sen)+'" data-s="'+esc(x)+'" onclick="sen=this.dataset.s;ver(false)">'+esc(x)+'</button>').join('')+'</div>'+T.blocos.map(b=>'<div class="'+(b.titulo===sen?'':'so-papel')+'">'+bloco(b)+'</div>').join('')}
+ desenha(ajusta)}
+function planilha(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tabelaEmCsv(T)],{type:'text/csv;charset=utf-8'}));a.download='horarios-'+T.codigo+'.csv';a.click()}
+ver(false);
+</script></body></html>
