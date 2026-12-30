@@ -42,12 +42,13 @@ Três abas fixas: **Perto de mim**, **Horários**, **Planejar**. (Trocado em 28/
 - "Abrir mapa" mostra também as paradas mais longe.
 - Tocar numa parada não tira nada do mapa: o círculo, a posição da pessoa e as outras paradas continuam, e o mapa só se move se a parada estiver fora da vista. A escolhida fica maior e com o nome.
 - Lugar escolhido ("Trocar lugar" ou arrastando o mapa): pino e círculo de 300 m laranja. O lugar da pessoa continua em azul, com "Você" e o próprio círculo.
+- Arrastar o mapa com uma parada aberta também muda o lugar: fecha a parada e lista as do lugar novo (esbarrão de menos de 40 px não conta).
 - Botão "Voltar para o meu local" sobre o mapa, quando há lugar escolhido ou a pessoa saiu da vista. (30/12)
 
 ### 3.2 Horários
 **Pedidos do Juliano, 30/12, segunda leva (feito):**
 - Linha + rua: "29 sinimbu" na busca, ou o campo "Que horas passa perto de…" na página da linha. Mostra, para cada sentido, "Parada mais próxima do local informado", com distância, horários nela e, no mapa, o local, as paradas e a posição da pessoa.
-- Com um lugar ou uma parada escolhida, cada horário mostra em cima "Sai HH:MM" (hora de saída do ponto inicial) e, no quadro, a hora em que passa na parada. Não há botão "No ponto inicial" (tirado em 30/12: confundia).
+- Tela da linha inteira numa tela só, sem rolar (Juliano, 30/12), no computador e no celular. Sem legenda de cores: duas fileiras com o nome na frente, "Sai do ponto inicial" e "Ponto informado". Começa no próximo ônibus (amarelo); "Antes" e "Depois" trocam os horários no lugar. No celular e em janela baixa, um sentido por vez, com botões. Sem ponto informado, só a hora de saída, o dia inteiro. Tocar na hora abre o trajeto com todas as paradas.
 - Tocar numa parada do mapa (tela Horários) abre um cartão com os 3 próximos horários da linha nela, sem sair da tela.
 - Ônibus sem GPS: aparece tracejado, "previsto", onde deveria estar pela tabela; a posição real entra sozinha. O GPS só é ligado à volta alguns minutos depois da saída.
 - Avisos do Caxias Urbano (`/api/avisos`): os da linha na página dela, todos na aba Horários.

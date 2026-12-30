@@ -60,14 +60,15 @@ export default function Mapa(props: Props) {
       setPronto(true);
     });
     // arrastar com o dedo: uma mira marca o meio do mapa e, ao parar, as paradas passam a ser as dali
-    let andando = false;
-    m.on('dragstart', () => { if (acao.current.arrastar) { andando = true; caixa.current?.classList.add('mirando'); } else doMapa.current = ''; });
+    let andando = false, de = m.getCenter();
+    m.on('dragstart', () => { if (acao.current.arrastar) { andando = true; de = m.getCenter(); caixa.current?.classList.add('mirando'); } else doMapa.current = ''; });
     m.on('moveend', () => {
       conferir();
       if (!andando) return;
       andando = false; caixa.current?.classList.remove('mirando');
       const c = m.getCenter(), l = { lat: c.lat, lng: c.lng }, a = acao.current;
       if (!a.arrastar || (!a.escolhido && a.eu && distancia(a.eu, l) < 80)) return; // esbarrão não troca o lugar
+      if (a.foco) { const x = m.project(de), y = m.project(c); if (Math.hypot(x.x - y.x, x.y - y.y) < 40) return; } // nem fecha a parada aberta
       doMapa.current = `${l.lat},${l.lng}`; a.arrastar(l);
     });
     m.on('click', (e) => {
@@ -81,7 +82,8 @@ export default function Mapa(props: Props) {
       else if (doTrecho) a.tocarTrajeto!(doTrecho.i!);
       else if (a.tocarMapa) { doMapa.current = `${e.lngLat.lat},${e.lngLat.lng}`; a.tocarMapa({ lat: e.lngLat.lat, lng: e.lngLat.lng }); }
     });
-    const ro = new ResizeObserver(() => m.resize());
+    // mapa baixinho (celular): sem os nomes em cima dos pinos, que não caberiam; o número já liga com a lista
+    const ro = new ResizeObserver(() => { m.resize(); caixa.current?.classList.toggle('baixinho', caixa.current.clientHeight < 230); });
     ro.observe(caixa.current!);
     return () => { larga.removeEventListener('change', rodinha); ro.disconnect(); m.remove(); };
   }, []);
@@ -170,7 +172,8 @@ export default function Mapa(props: Props) {
   useEffect(() => {
     if (arrastou.current) { arrastou.current = false; return; } // quem acabou de mexer no mapa não quer que ele pule
     // lugar escolhido no próprio mapa: fica no zoom em que a pessoa deixou
-    if (!foco && !praMim.current && eu && doMapa.current === `${eu.lat},${eu.lng}`) return;
+    const doArraste = eu && `${eu.lat},${eu.lng}`;
+    if (!praMim.current && doArraste && doMapa.current === doArraste && (!foco || euDoQuadro.current !== doArraste)) { euDoQuadro.current = doArraste; return; }
     const meu = praMim.current && !props.escolhido && !!eu, raio = eu && !semRaio ? volta(eu).map(([lng, lat]) => ({ lat, lng })) : [];
     const alvos: Lugar[] = enquadrar ?? [...(eu ? [eu] : []), ...(foco && !meu ? [] : raio), ...(foco ? (meu ? [] :  [foco]) : pinos.map((p) => p.parada)), ...pontas, ...tracos.flatMap((t) => t.coords.map(([lng, lat]) => ({ lat, lng })))];
     if (!alvos.length) return;
@@ -186,7 +189,7 @@ export default function Mapa(props: Props) {
       euDoQuadro.current = k;
       if (foco && !meu && vejo(foco) && (mesmo || vejo(eu))) return;
       if (eu) praMim.current = false;
-      m.fitBounds(b, { padding: pinos.some((p) => p.rotulo) ? { top: 92, bottom: 48, left: 90, right: 90 } : raio.length ? 26 : 44, maxZoom: aberto ? 14.6 : 16.5, duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 400 });
+      m.fitBounds(b, { padding: caixote.clientHeight < 230 ? 28 : pinos.some((p) => p.rotulo) ? { top: 92, bottom: 48, left: 90, right: 90 } : raio.length ? 26 : 44, maxZoom: aberto ? 14.6 : 16.5, duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 400 });
     }, 60);
     return () => clearTimeout(t);
   }, [quadro ?? `${eu?.lat},${eu?.lng}|${chave}|${chavePontas}`, aberto, tracos]);

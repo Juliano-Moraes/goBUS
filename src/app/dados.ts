@@ -107,8 +107,9 @@ export function rumo(v: Viagem, sentido: string, nomeLinha: string) {
 }
 
 /** Tela de computador: o mapa fica sempre aberto ao lado. */
-export function useLargo() {
-  const q = '(min-width:900px)', [l, set] = useState(() => matchMedia(q).matches);
-  useEffect(() => { const m = matchMedia(q), f = () => set(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
+export const useLargo = () => useTela('(min-width:900px)');
+export function useTela(q: string) {
+  const [l, set] = useState(() => matchMedia(q).matches);
+  useEffect(() => { const m = matchMedia(q), f = () => set(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, [q]);
   return l;
 }

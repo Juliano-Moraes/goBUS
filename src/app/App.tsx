@@ -53,7 +53,8 @@ function Telas({ p }: { p: Pacote }) {
   const passaFiltro = (x: PassagemViva) => !filtro || x.sentido === filtro;
   const foco = cartoes.find((c) => c.parada.id === idTela);
   const naLista = cartoes.filter((c) => c.n !== '•' && c.onibus.some(passaFiltro));
-  const marcar = (l: Lugar) => setManual({ ...l, nome: '' }), nomeLugar = manual && (manual.nome || bairroPerto(manual, base) || 'Lugar marcado no mapa');
+  // com uma parada aberta, arrastar também procura: volta para a lista, já com as paradas do lugar novo
+  const marcar = (l: Lugar) => { setManual({ ...l, nome: '' }); if (idTela) ir('parada'); }, nomeLugar = manual && (manual.nome || bairroPerto(manual, base) || 'Lugar marcado no mapa');
   const voltarAqui = () => { setManual(null); if (!gps.lugar) gps.tentar(); };
   const ctx: Ctx = { p, agora, fav, trocar, temLugar: !!eu };
 
@@ -73,7 +74,7 @@ function Telas({ p }: { p: Pacote }) {
   return <>
     <div className="lugar-topo"><span><small>Paradas perto de</small><b>{nomeLugar ?? 'Onde você está'}</b></span><a href="#/lugar">Trocar lugar</a></div>
     <div className={'moldura' + (aberto && !foco ? ' aberta' : '')}><Suspense fallback={<div className="mapa" />}>
-      <Mapa eu={eu} pinos={cartoes.filter((c) => c === foco || naLista.includes(c)).map((c) => ({ parada: c.parada, cor: c.cor, n: c.n, ...(c === foco && { rotulo: c.parada.nome }) }))} foco={foco?.parada} outras={servidas} nomeVoce meuLocal={voltarAqui} aberto={aberto && !foco} tocarParada={(id) => ir(aba, id)} escolhido={!!manual} gps={manual && gps.lugar} {...(foco ? {} : { arrastar: marcar })} />
+      <Mapa eu={eu} pinos={cartoes.filter((c) => c === foco || naLista.includes(c)).map((c) => ({ parada: c.parada, cor: c.cor, n: c.n, ...(c === foco && { rotulo: c.parada.nome }) }))} foco={foco?.parada} outras={servidas} nomeVoce meuLocal={voltarAqui} aberto={aberto && !foco} tocarParada={(id) => ir(aba, id)} escolhido={!!manual} gps={manual && gps.lugar} arrastar={marcar} />
     </Suspense></div>
     <main className="corpo">{avisos}
       {foco ? <Detalhe c={foco} porLinha={porLinha} ctx={ctx} filtro={filtro} setFiltro={setFiltro} passa={passaFiltro} />
