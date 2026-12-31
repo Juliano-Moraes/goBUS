@@ -40,3 +40,12 @@ export function posicaoPrevista(v: Viagem, paradas: Record<string, Lugar>, coord
   const x = som.at(-1)! * ((t - a[1]) / (b[1] - a[1] || 1)), k = Math.max(1, som.findIndex((s) => s >= x)), f = (x - som[k - 1]!) / (som[k]! - som[k - 1]! || 1);
   return { lng: c[k - 1]![0] + (c[k]![0] - c[k - 1]![0]) * f, lat: c[k - 1]![1] + (c[k]![1] - c[k - 1]![1]) * f };
 }
+export type Partida = 'cedo' | 'atrasado' | 'saiu' | 'passou';
+/**
+ * O ônibus que a pessoa vai pegar já começou a viagem? Só diz que saiu quando o GPS dele passou do ponto inicial.
+ * `embarque`: posição da parada da pessoa na viagem. `desde`: segundos desde a hora de saída da tabela (negativo = ainda não deu a hora).
+ */
+export function partidaDoOnibus(proxima: number | null, embarque: number, desde: number): Partida {
+  if (proxima !== null && proxima >= 1) return proxima > embarque ? 'passou' : 'saiu';
+  return desde > 180 ? 'atrasado' : 'cedo';
+}

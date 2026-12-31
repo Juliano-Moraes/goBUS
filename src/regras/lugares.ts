@@ -1,5 +1,6 @@
 import type { Parada } from '../dados/tipos.ts';
 import { semAcento } from './busca.ts';
+import { CENTRO } from './cidade.ts';
 import { distancia, type Lugar } from './perto.ts';
 
 export type TipoLugar = 'bairro' | 'ponto' | 'rua' | 'parada';
@@ -37,7 +38,8 @@ export function buscarLugares(texto: string, itens: Item[], limite = 8): LugarNo
   const rodar = (ts: string[], tolera: boolean, faltam: number) => {
     const r: { x: Item; nota: number }[] = [];
     for (const x of itens) {
-      let nota = PESO[x.tipo] - 0.2 * Math.max(0, x.proprias - ts.length), falhas = 0;
+      // nomes iguais: primeiro o mais perto do Centro
+      let nota = PESO[x.tipo] - distancia(x, CENTRO) / 50_000 - 0.2 * Math.max(0, x.proprias - ts.length), falhas = 0;
       for (const t of ts) {
         let m = 0;
         for (const w of x.palavras) {

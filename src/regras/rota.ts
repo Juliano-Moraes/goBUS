@@ -151,9 +151,11 @@ const resumo = (passos: Passo[], forma: Forma): Rota => {
 
 /**
  * A primeira é a que uma pessoa daqui escolheria: pesa hora de chegada, caminhada, preço e trocas.
- * As outras só aparecem se ganharem dela de verdade: 5 min antes, mais barata ou 300 m a menos a pé.
+ * Depois vêm as que ganham dela de verdade: 5 min antes, mais barata ou 300 m a menos a pé.
+ * Por fim, até completar 4, outras linhas que também servem e chegam no máximo 30 min depois.
  */
-function escolher(rs: Rota[], cedo: (r: Rota) => number): Opcao[] {
+function escolher(rs: Rota[]): Opcao[] {
+  const cedo = (r: Rota) => r.fim, linhas = (r: Rota) => r.passos.flatMap((x) => (x.tipo === 'onibus' ? [x.linha] : [])).join();
   const menor = (l: Rota[], f: (r: Rota) => number) => l.reduce<Rota | undefined>((a, x) => (!a || f(x) < f(a) ? x : a), undefined);
   const preco = (r: Rota) => r.custo.total, primeira = Math.min(...rs.map(cedo)), bons = rs.filter((r) => cedo(r) <= primeira + 90 * 60);
   // cada minuto a pé conta mais 1,5; R$ 1 vale 2,5 min; cada ônibus, 3 min
@@ -171,6 +173,12 @@ function escolher(rs: Rota[], cedo: (r: Rota) => number): Opcao[] {
       continue;
     }
     const ja = res.find((o) => o.passos === x.passos); if (ja) ja.selos.push(selo); else res.push({ ...x, selos: [selo] });
+  }
+  for (const x of [...bons].sort((a, b) => peso(a) - peso(b))) {
+    if (res.length >= 4) break;
+    // não vale pagar mais, andar bem mais ou trocar mais de ônibus para chegar na mesma hora ou depois
+    const pior = res.some((o) => cedo(x) >= cedo(o) && ((preco(x) > preco(o) && x.metros > o.metros - 300) || (preco(x) >= preco(o) && (x.metros >= o.metros + 300 || (x.onibus > o.onibus && x.metros >= o.metros)))));
+    if (x.onibus && !pior && cedo(x) <= cedo(melhor) + 1800 && !res.some((o) => linhas(o) === linhas(x))) res.push({ ...x, selos: [] });
   }
   return res;
 }
@@ -194,16 +202,8 @@ function candidatas(p: Pacote, de: Ponto, para: Ponto, t: number, forma: Forma):
   return rs;
 }
 
-export type Quando = { modo: 'sair' | 'chegar'; t: number };
-export function planejar(p: Pacote, de: Ponto, para: Ponto, quando: Quando, forma: Forma, agora = 0): Opcao[] {
-  if (quando.modo === 'sair') { const rs = candidatas(p, de, para, quando.t, forma); return rs.length ? escolher(rs, (r) => r.fim) : []; }
-  const boas: Rota[] = [];
-  for (let m = 10, sobra = 3; m <= 240 && sobra; m += 10) {
-    const t = quando.t - m * 60;
-    if (t < agora) break;
-    const rs = candidatas(p, de, para, t, forma).filter((r) => r.fim <= quando.t && r.onibus);
-    boas.push(...rs);
-    if (boas.length) sobra--;
-  }
-  return boas.length ? escolher(boas, (r) => -r.inicio) : [];
+/** Caminhos possíveis para quem sai em `t` (segundos desde 1970). A pessoa só sabe a hora em que sai (Juliano, 31/12/2026). */
+export function planejar(p: Pacote, de: Ponto, para: Ponto, t: number, forma: Forma): Opcao[] {
+  const rs = candidatas(p, de, para, t, forma);
+  return rs.length ? escolher(rs) : [];
 }

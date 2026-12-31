@@ -6,7 +6,7 @@ import { distancia } from '../regras/perto.ts';
 import { useLugares } from './CampoLugar.tsx';
 import { linkPerto } from './Horarios.tsx';
 import { Avisos } from './Avisos.tsx';
-import { useLargo } from './dados.ts';
+import { inicio, useLargo } from './dados.ts';
 import { Microfone } from './voz.tsx';
 
 interface Favs { fav: string[]; trocar: (l: string) => void }
@@ -34,7 +34,7 @@ export function Linhas({ p, ctx, agora }: { p: Pacote; ctx: Favs; agora: Date })
   const favs = todas.filter((l) => ctx.fav.includes(l.codigo)), href = (l: Linha, lugar?: LugarNome) => (lugar ? linkPerto(l.codigo, lugar) : `#/horarios/${l.codigo}`);
   const grade = (ls: Linha[], lugar?: LugarNome) => <ul className="linhas-todas">{ls.map((l) => <li key={l.codigo}><a href={href(l, lugar)}><span className="cod">{l.codigo}</span><b>{l.nome}</b></a><Estrela l={l.codigo} ctx={ctx} /></li>)}</ul>;
   const primeira = r?.linhas[0] ? href(r.linhas[0], r.junto ? r.lugar : undefined) : r?.passam.length === 1 ? href(r.passam[0]!, r.lugar) : undefined;
-  return <main className="corpo inteiro tela-linhas"><h1>Qual linha você quer ver?</h1>
+  return <main className="corpo inteiro tela-linhas"><div className="topo-linha"><button className="voltar" onClick={inicio}>← Voltar</button><h1>Qual linha você quer ver?</h1></div>
     <div className="campo-linha"><label className="campo">Número, bairro ou rua. Pode juntar: 29 Sinimbu<input type="search" value={t} placeholder="Ex.: 29 ou Iracema" autoComplete="off" enterKeyHint="search" autoFocus={largo} onChange={(e) => muda(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && primeira) location.hash = primeira; }} /></label>
       <Microfone rotulo="Falar a linha" parcial={muda} ouvi={muda} /></div>
     <div aria-live="polite">{r ? <>

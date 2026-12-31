@@ -1,5 +1,7 @@
 // Bairros, pontos conhecidos e ruas de Caxias, do OpenStreetMap (licença ODbL: dar o crédito). Rodar de vez em quando: npm run lugares
 import { readFileSync, writeFileSync } from 'node:fs';
+import { atendido } from '../src/regras/cidade.ts';
+import { distancia, type Lugar } from '../src/regras/perto.ts';
 const consulta = `[out:json][timeout:90];
 area["name"="Caxias do Sul"]["admin_level"="8"]["boundary"="administrative"]->.c;
 (
@@ -34,12 +36,25 @@ for (const e of r.elements) {
   const outros = [t.alt_name, t.short_name, t.official_name, t.old_name].filter(Boolean).join(' ; ');
   res.push(outros ? [nome, tipo, +lat.toFixed(6), +lng.toFixed(6), outros] : [nome, tipo, +lat.toFixed(6), +lng.toFixed(6)]);
 }
-for (const [nome, ps] of ruas) { // o trecho do meio, e não a média, para o ponto cair em cima da rua
+/** Ruas de mesmo nome em lugares diferentes são ruas diferentes: junta só os trechos vizinhos. */
+function separar(ps: Lugar[]): Lugar[][] {
+  const falta = [...ps], g: Lugar[][] = [];
+  while (falta.length) {
+    const a = [falta.pop()!];
+    for (let i = 0; i < a.length; i++) for (let k = falta.length - 1; k >= 0; k--) if (distancia(a[i]!, falta[k]!) < 900) a.push(falta.splice(k, 1)[0]!);
+    g.push(a);
+  }
+  return g;
+}
+for (const [nome, todos] of ruas) for (const ps of separar(todos)) { // o trecho do meio, e não a média, para o ponto cair em cima da rua
   const m = { lat: ps.reduce((s, p) => s + p.lat, 0) / ps.length, lng: ps.reduce((s, p) => s + p.lng, 0) / ps.length };
   const p = ps.reduce((a, b) => (Math.hypot(b.lat - m.lat, b.lng - m.lng) < Math.hypot(a.lat - m.lat, a.lng - m.lng) ? b : a));
   res.push([nome, 'rua', +p.lat.toFixed(6), +p.lng.toFixed(6)]);
 }
+// só a cidade e os distritos com ônibus
+const paradas: any[] = Object.values(JSON.parse(readFileSync('dados/pacote.json', 'utf8')).paradas), antes = res.length;
+const bons = res.filter((x) => atendido({ lat: x[2], lng: x[3] }, paradas));
 // apelidos: como as pessoas chamam o lugar (UCS, Iguatemi, Rodoviária)
-writeFileSync('dados/lugares.json', JSON.stringify([...JSON.parse(readFileSync('dados/apelidos.json', 'utf8')), ...res]));
-const n = (t: T) => res.filter((x) => x[1] === t).length;
-console.log(`bairros ${n('bairro')} · pontos ${n('ponto')} · ruas ${n('rua')}`);
+writeFileSync('dados/lugares.json', JSON.stringify([...JSON.parse(readFileSync('dados/apelidos.json', 'utf8')), ...bons]));
+const n = (t: T) => bons.filter((x) => x[1] === t).length;
+console.log(`${antes - bons.length} sem ônibus por perto, fora da lista · bairros ${n('bairro')} · pontos ${n('ponto')} · ruas ${n('rua')}`);

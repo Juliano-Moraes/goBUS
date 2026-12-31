@@ -62,6 +62,8 @@ function osAvisos(): Promise<Aviso[] | null> {
 async function atender(req: IncomingMessage, res: ServerResponse) {
   try {
     const u = new URL(req.url ?? '/', 'http://x');
+    // o aplicativo instalado chama de outro endereço. São dados públicos e só de leitura
+    if (u.pathname.startsWith('/api/') || u.pathname.startsWith('/dados/')) res.setHeader('access-control-allow-origin', '*');
     if (u.pathname === '/dados/pacote.json') return arquivo(req, res, PACOTE, false);
     if (u.pathname === '/dados/lugares.json') return arquivo(req, res, 'dados/lugares.json', false);
     if (u.pathname === '/api/avisos') {

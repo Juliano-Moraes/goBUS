@@ -1,5 +1,6 @@
-/** Decreto 24.025, de 29/12/2025. Fonte: caxiasurbano.com.br/tarifas-descontos. Conferir na virada do ano. */
-export const TARIFAS = { conferidaEm: '2026-12-28', seletivo: 9, formas: { cartao: { nome: 'Cartão Caxias Urbano', valor: 6.5, integra: true }, vt: { nome: 'Vale-transporte', valor: 8.3, integra: true }, estudante: { nome: 'Estudante', valor: 4.5, integra: true }, dinheiro: { nome: 'Dinheiro, crédito ou débito', valor: 9, integra: false } } } as const;
+/** Decreto 24.025, de 29/12/2025. Fonte: caxiasurbano.com.br/tarifas-descontos. Conferir na virada do ano.
+ * Vale-transporte: o site diz 8,30, mas o valor é 9,00; a diferença é imposto (Juliano, 31/12/2026). O Pix também é informação dele. */
+export const TARIFAS = { conferidaEm: '2026-12-31', seletivo: 9, formas: { cartao: { nome: 'Cartão Caxias Urbano com crédito', valor: 6.5, integra: true }, vt: { nome: 'Vale-transporte', valor: 9, integra: true }, estudante: { nome: 'Estudante', valor: 4.5, integra: true }, dinheiro: { nome: 'Dinheiro, cartão do banco ou Pix', valor: 9, integra: false } } } as const;
 export type Forma = keyof typeof TARIFAS.formas;
 /** Distritais: cartão e vale-transporte pagam igual; em dinheiro, crédito ou débito, cada linha tem o seu valor. */
 const DISTRITAL = { cartao: 12, vt: 12, estudante: 9 }, DISTRITAL_DINHEIRO: Record<string, number> = { LI101: 18, LI102: 21.8, LI103: 31.5, LI104: 27, LI107: 18 };

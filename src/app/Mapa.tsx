@@ -3,7 +3,8 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import trabalhador from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { useEffect, useRef, useState } from 'react';
 import type { Parada } from '../dados/tipos.ts';
-import { distancia, type Lugar } from '../regras/perto.ts';
+import { LIMITE, mapaPreso } from '../regras/cidade.ts';
+import { distancia, RAIO, type Lugar } from '../regras/perto.ts';
 import { recorte, type Coord } from '../regras/trajeto.ts';
 ml.setWorkerUrl(trabalhador);
 
@@ -20,7 +21,7 @@ const pontos = (ps: Parada[]) => ({ type: 'FeatureCollection' as const, features
 const riscos = (ts: Traco[]) => ({ type: 'FeatureCollection' as const, features: ts.map((t) => ({ type: 'Feature' as const, properties: { cor: t.cor, pe: t.aPe, fraco: !!t.fraco }, geometry: { type: 'LineString' as const, coordinates: t.coords } })) });
 /** Azul: em volta de onde a pessoa está. Laranja: em volta do lugar escolhido. */
 const AZUL = '#1a73e8', LARANJA = '#d84300';
-const volta = (c: Lugar, m = 300): Coord[] => Array.from({ length: 65 }, (_, i) => { const a = (i / 32) * Math.PI; return [c.lng + (m / 111_195 / Math.cos((c.lat * Math.PI) / 180)) * Math.cos(a), c.lat + (m / 111_195) * Math.sin(a)]; });
+const volta = (c: Lugar, m = RAIO): Coord[] => Array.from({ length: 65 }, (_, i) => { const a = (i / 32) * Math.PI; return [c.lng + (m / 111_195 / Math.cos((c.lat * Math.PI) / 180)) * Math.cos(a), c.lat + (m / 111_195) * Math.sin(a)]; });
 const circulos = (cs: [Lugar | null, string][]) => ({ type: 'FeatureCollection' as const, features: cs.flatMap(([c, cor]) => (c ? [{ type: 'Feature' as const, properties: { cor }, geometry: { type: 'Polygon' as const, coordinates: [volta(c)] } }] : [])) });
 const NADA: never[] = [];
 const doTrajeto = (ps: (Parada & { passou: boolean; i?: number })[]) => ({ type: 'FeatureCollection' as const, features: ps.map((q) => ({ type: 'Feature' as const, properties: { passou: q.passou, i: q.i ?? -1 }, geometry: { type: 'Point' as const, coordinates: [q.lng, q.lat] } })) });
@@ -38,7 +39,7 @@ export default function Mapa(props: Props) {
   const conferir = () => { const m = mapa.current, l = euRef.current; setFora(!!m && !!l && !m.getBounds().contains([l.lng, l.lat])); };
   acao.current = props;
   useEffect(() => {
-    const m = new ml.Map({ container: caixa.current!, style: 'https://tiles.openfreemap.org/styles/bright', center: CENTRO, zoom: 14, maxZoom: 18, dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true } });
+    const m = new ml.Map({ container: caixa.current!, style: 'https://tiles.openfreemap.org/styles/bright', center: CENTRO, zoom: 14, maxZoom: 18, ...(mapaPreso.caixa ? { maxBounds: mapaPreso.caixa } : {}), dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true } });
     mapa.current = m;
     m.touchZoomRotate.disableRotation();
     // computador: mapa e lista ficam lado a lado, então a rodinha sobre o mapa dá zoom. Em tela estreita ela rola a página
@@ -47,6 +48,9 @@ export default function Mapa(props: Props) {
     if (matchMedia('(pointer:fine)').matches) m.addControl(new ml.NavigationControl({ showCompass: false }), 'top-left');
     m.on('load', () => {
       caixa.current?.querySelector('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show'); // créditos ficam no botão "i"
+      // fora de Caxias fica apagado
+      m.addSource('fora', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[-54, -31], [-48, -31], [-48, -27], [-54, -27], [-54, -31]], LIMITE] } } });
+      m.addLayer({ id: 'fora', type: 'fill', source: 'fora', paint: { 'fill-color': '#cfd6d2', 'fill-opacity': 0.8 } });
       m.addSource('raio', { type: 'geojson', data: circulos([]) });
       m.addLayer({ id: 'raio-dentro', type: 'fill', source: 'raio', paint: { 'fill-color': ['get', 'cor'], 'fill-opacity': 0.08 } });
       m.addLayer({ id: 'raio', type: 'line', source: 'raio', paint: { 'line-color': ['get', 'cor'], 'line-width': 2.5, 'line-dasharray': [2, 2] } });
@@ -54,7 +58,7 @@ export default function Mapa(props: Props) {
       m.addLayer({ id: 'onibus', type: 'line', source: 'tracos', filter: ['!', ['get', 'pe']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'cor'], 'line-width': ['case', ['get', 'fraco'], 4, 8], 'line-opacity': ['case', ['get', 'fraco'], 0.3, 0.9] } });
       m.addLayer({ id: 'pe', type: 'line', source: 'tracos', filter: ['get', 'pe'], paint: { 'line-color': '#1a73e8', 'line-width': 4, 'line-dasharray': [1, 1.2] } });
       m.addSource('paradas', { type: 'geojson', data: doTrajeto([]) });
-      m.addLayer({ id: 'paradas', type: 'circle', source: 'paradas', minzoom: 12, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3.5, 16, 7], 'circle-color': ['case', ['get', 'passou'], '#dfe5e1', '#fff'], 'circle-stroke-color': ['case', ['get', 'passou'], '#98a39d', '#0b6b4f'], 'circle-stroke-width': 3 } });
+      m.addLayer({ id: 'paradas', type: 'circle', source: 'paradas', minzoom: 9, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 2, 12, 3.5, 16, 7], 'circle-color': ['case', ['get', 'passou'], '#dfe5e1', '#fff'], 'circle-stroke-color': ['case', ['get', 'passou'], '#98a39d', '#0b6b4f'], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 13, 3] } });
       m.addSource('outras', { type: 'geojson', data: pontos([]) });
       m.addLayer({ id: 'outras', type: 'circle', source: 'outras', minzoom: 10.5, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10.5, 1.5, 13, 4, 16, 9], 'circle-color': '#0b6b4f', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 11, 0.5, 14, 2] } });
       setPronto(true);
@@ -88,7 +92,18 @@ export default function Mapa(props: Props) {
     return () => { larga.removeEventListener('change', rodinha); ro.disconnect(); m.remove(); };
   }, []);
 
-  const chave = pinos.map((p) => p.parada.id + p.cor).join() + (foco?.id ?? ''), chavePontas = pontas.map((p) => `${p.letra}${p.lat},${p.lng}`).join();
+  // "i" na beirada do círculo: explica o que ele é
+  const [explica, setExplica] = useState(false), meio = semRaio ? null : escolha ?? eueu, corMeio = escolha ? LARANJA : AZUL;
+  useEffect(() => {
+    if (!meio) { setExplica(false); return; }
+    const e = document.createElement('button'), [lng, lat] = volta(meio)[0]!;
+    e.className = 'info-raio'; e.textContent = 'i'; e.style.setProperty('--c', corMeio); e.setAttribute('aria-label', 'O que é este círculo?');
+    e.onclick = (ev) => { ev.stopPropagation(); setExplica((x) => !x); };
+    const k = new ml.Marker({ element: e }).setLngLat([lng, lat]).addTo(mapa.current!);
+    return () => { k.remove(); };
+  }, [meio?.lat, meio?.lng, corMeio]);
+
+  const chave = pinos.map((p) => p.parada.id + p.cor + (p.rotulo ? '*' : '')).join() + (foco?.id ?? ''), chavePontas = pontas.map((p) => `${p.letra}${p.lat},${p.lng}`).join();
   useEffect(() => {
     if (!eu) return;
     const e = document.createElement('div');
@@ -122,10 +137,11 @@ export default function Mapa(props: Props) {
     const m = mapa.current!, e = document.createElement('div'), t = document.createElement('span');
     e.className = 'marcada'; t.textContent = marcada.nome; e.append(t);
     // fora da vista (escolhida pela lista): o mapa vai até ela
-    if (!m.getBounds().contains([marcada.lng, marcada.lat])) m.easeTo({ center: [marcada.lng, marcada.lat], duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 400 });
+    const q = m.project([marcada.lng, marcada.lat]), w = m.getContainer().clientWidth, h = m.getContainer().clientHeight; // nem atrás dos botões, nem com o nome cortado
+    if (q.x < 70 || q.x > w - 70 || q.y < 72 || q.y > h - 74) m.easeTo({ center: [marcada.lng, marcada.lat], duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 400 });
     const k = new ml.Marker({ element: e }).setLngLat([marcada.lng, marcada.lat]).addTo(m);
     return () => { k.remove(); };
-  }, [marcada?.id]);
+  }, [marcada?.id, marcada?.nome]);
   useEffect(() => {
     const marcas = pontas.map((p, i) => {
       const e = document.createElement('div');
@@ -199,5 +215,6 @@ export default function Mapa(props: Props) {
     else { const b = new ml.LngLatBounds(); volta(eueu).forEach((c) => b.extend(c)); mapa.current!.fitBounds(b, { padding: 26, maxZoom: 16.5, duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 400 }); }
     props.meuLocal!();
   };
-  return <><div ref={caixa} className="mapa" role="region" aria-label="Mapa" />{props.meuLocal && (props.escolhido || fora) && <button className="meu-local" onClick={irPraMim}><i />Voltar para o meu local</button>}</>;
+  return <><div ref={caixa} className="mapa" role="region" aria-label="Mapa" />{props.meuLocal && (props.escolhido || fora) && <button className="meu-local" onClick={irPraMim}><i />Voltar para o meu local</button>}
+    {explica && meio && <div className="balao explica" role="status"><button className="fechar" aria-label="Fechar" onClick={() => setExplica(false)}>×</button><b>O que é este círculo?</b><p>É a área de <b>{RAIO} metros</b> em volta {escolha ? 'do lugar que você escolheu' : 'de você'}.</p><p>Dentro dele o app mostra até <b>5 paradas</b> com ônibus. O número 1 é a mais perto.</p><p>Em cada parada, os ônibus aparecem por <b>ordem de horário</b>: primeiro o que passa antes.</p><p>Para ver outro lugar, arraste o mapa.</p></div>}</>;
 }

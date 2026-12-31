@@ -1,0 +1,6 @@
+{
+  "appId": "br.com.jmtech.onibuscaxias",
+  "appName": "Ônibus Caxias",
+  "webDir": "dist",
+  "plugins": { "LocalNotifications": { "iconColor": "#0b6b4f", "presentationOptions": ["banner", "list", "sound"] } }
+}

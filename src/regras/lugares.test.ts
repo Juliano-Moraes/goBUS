@@ -26,3 +26,7 @@ test.each([
   ['moro no Cruzeiro, preciso chegar na Avenida Júlio de Castilhos 1000', 'cruzeiro', 'avenida julio de castilhos 1000'],
   ['', null, null],
 ])('entende: %s', (f, de, para) => expect(entender(f)).toEqual({ de, para }));
+test('rua de mesmo nome na cidade e no distrito: a da cidade vem primeiro, e as duas aparecem', () => {
+  const l = prepararLugares([['Rua das Flores', 'rua', -29.2, -50.95], ['Rua das Flores', 'rua', -29.17, -51.17]], []);
+  expect(buscarLugares('rua das flores', l).map((x) => x.lng)).toEqual([-51.17, -50.95]);
+});

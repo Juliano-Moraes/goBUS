@@ -8,6 +8,10 @@ test.each<[string, string, number]>([
   ['LI101', 'L25', 120], ['LI101', 'AL46', 120], ['LI101', 'T1', 120], ['LI101', 'LI101', 0], ['L52', 'L29', 120], ['L52', 'L57', 120], ['L02', 'L52', 120],
   ['L25', 'L09', 0], ['AL46', 'AL48', 0], ['T1', 'L02', 0], ['T1', 'T2', 0], ['S1', 'L02', 0], ['S1', 'LI101', 0],
 ])('matriz: %s com %s = %i min', (a, b, m) => { expect(integra(a, b)).toBe(m); expect(integra(b, a)).toBe(m); });
+test('urbana: 9,00 em dinheiro, cartão do banco, Pix e vale-transporte; o vale integra, os outros não', () => {
+  expect([tarifa('L25', 'dinheiro'), tarifa('L25', 'vt'), tarifa('L25', 'cartao'), tarifa('L25', 'estudante')]).toEqual([9, 9, 6.5, 4.5]);
+  expect([custo(o(['L25', 0], ['TR01', 40]), 'vt').total, custo(o(['L25', 0], ['TR01', 40]), 'dinheiro').total]).toEqual([9, 18]);
+});
 test('com cartão e integração, paga uma vez; em dinheiro, paga todas', () => {
   expect(custo(o(['L25', 0], ['TR01', 40]), 'cartao')).toEqual({ total: 6.5, distrital: 0, integrou: true, confirmar: false });
   expect(custo(o(['L25', 0], ['TR01', 40]), 'dinheiro')).toMatchObject({ total: 18, integrou: false });
@@ -39,7 +43,7 @@ test('tarifas das distritais, conforme o site oficial', () => {
   expect(['LI101', 'LI102', 'LI103', 'LI104', 'LI107'].map((l) => tarifa(l, 'dinheiro'))).toEqual([18, 21.8, 31.5, 27, 18]);
   expect([tarifa('LI104', 'cartao'), tarifa('LI104', 'vt'), tarifa('LI104', 'estudante'), tarifa('LI999', 'dinheiro')]).toEqual([12, 12, 9, null]);
 });
-test.each([['cartao', 6.5, 12], ['vt', 8.3, 12], ['estudante', 4.5, 9]] as const)('com distrital, %s: só soma os valores, sem integração, nos dois sentidos', (forma, urbana, distrital) => {
+test.each([['cartao', 6.5, 12], ['vt', 9, 12], ['estudante', 4.5, 9]] as const)('com distrital, %s: só soma os valores, sem integração, nos dois sentidos', (forma, urbana, distrital) => {
   for (const x of [o(['L25', 0], ['LI101', 30]), o(['LI101', 0], ['L25', 30])]) { const c = custo(x, forma); expect(c.total).toBeCloseTo(urbana + distrital); expect(c).toMatchObject({ distrital, integrou: false }); }
   expect(custo(o(['LI101', 0]), forma)).toMatchObject({ total: distrital, distrital });
 });

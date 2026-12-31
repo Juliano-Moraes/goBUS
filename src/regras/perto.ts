@@ -16,9 +16,11 @@ export function situacao(minutosDoOnibus: number, minutosAPe: number): Situacao 
   return folga < 0 ? 'nao' : folga < 2 ? 'corra' : 'da';
 }
 
+/** Metros em volta da pessoa ou do lugar escolhido (Juliano, 31/12: era 300). */
+export const RAIO = 500;
 export interface ParadaPerto { parada: Parada; metros: number }
 /** Até `max` paradas no raio que tenham ônibus. Sem nenhuma, as 3 mais próximas com ônibus (`longe`). */
-export function paradasPerto(paradas: Parada[], eu: Lugar, temOnibus: (id: string) => boolean, raio = 300, max = 5): { lista: ParadaPerto[]; longe: boolean } {
+export function paradasPerto(paradas: Parada[], eu: Lugar, temOnibus: (id: string) => boolean, raio = RAIO, max = 5): { lista: ParadaPerto[]; longe: boolean } {
   const lista: ParadaPerto[] = [];
   for (const x of paradas.map((parada) => ({ parada, metros: distancia(eu, parada) })).sort((a, b) => a.metros - b.metros)) {
     if (x.metros > raio && lista.length && lista[0]!.metros <= raio) break;

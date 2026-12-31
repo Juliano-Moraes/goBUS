@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { doServidor } from './celular.ts';
 import type { Pacote, Viagem } from '../dados/tipos.ts';
 import { juntar, type PassagemViva, type Vivo } from '../regras/aovivo.ts';
+import { caixaDaCidade, mapaPreso } from '../regras/cidade.ts';
 import type { Passagem } from '../regras/passagens.ts';
 import { passagens } from '../regras/passagens.ts';
 import { distancia, type Lugar } from '../regras/perto.ts';
@@ -9,7 +11,7 @@ export function usePacote() {
   const [p, setP] = useState<Pacote | null>(null), [erro, setErro] = useState(false), [vez, setVez] = useState(0);
   useEffect(() => {
     setErro(false);
-    fetch('/dados/pacote.json').then((r) => { if (!r.ok) throw r; return r.json(); }).then(setP).catch(() => setErro(true));
+    fetch(doServidor('/dados/pacote.json')).then((r) => { if (!r.ok) throw r; return r.json(); }).then((x: Pacote) => { mapaPreso.caixa = caixaDaCidade(Object.values(x.paradas)); setP(x); }).catch(() => setErro(true));
   }, [vez]);
   return { p, erro, tentar: () => setVez((v) => v + 1) };
 }
@@ -54,7 +56,7 @@ export function useVivo(ids: string[]) {
     const f = async () => {
       if (document.hidden) return;
       try {
-        const r = await fetch('/api/passagens?paradas=' + chave, { signal: AbortSignal.timeout(12_000) });
+        const r = await fetch(doServidor('/api/passagens?paradas=' + chave), { signal: AbortSignal.timeout(12_000) });
         if (!r.ok) throw r;
         const d: Record<string, Vivo[] | null> = await r.json();
         if (vivo) { setDados(d); setFalhou(Object.values(d).some((x) => !x)); }
@@ -94,8 +96,18 @@ export function useRota(): string[] {
   useEffect(() => { const f = () => { set(ler()); scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   return r;
 }
-/** O "Voltar" da tela leva sempre ao início (Juliano, 30/12). Passo a passo é o voltar do celular ou do navegador. */
-export const inicio = () => { location.hash = '#/parada'; };
+/** A parada ou o ônibus que a pessoa abriu no Perto de mim: trocar de tela não perde (Juliano, 31/12). Vale 6 h. */
+export const acompanhado = {
+  ler(): string | null { try { const x = JSON.parse(sessionStorage.getItem('acompanhado') ?? 'null'); return x && Date.now() - x.em < 6 * 36e5 ? x.hash : null; } catch { return null; } },
+  guardar(hash: string | null) { try { if (hash) sessionStorage.setItem('acompanhado', JSON.stringify({ hash, em: Date.now() })); else sessionStorage.removeItem('acompanhado'); } catch { /* sem espaço: segue sem guardar */ } },
+};
+/** O "Voltar" leva ao Perto de mim (Juliano, 30/12): ao que a pessoa acompanha lá ou, se já está nele, à lista. Passo a passo é o voltar do celular ou do navegador. */
+export const inicio = () => { const a = acompanhado.ler(); location.hash = a && a !== location.hash ? a : '#/parada'; };
+/** A tabela de linha que a pessoa estava vendo: a aba Horários volta nela, no mesmo sentido e dia (Juliano, 31/12). `dePerto`: chegou por um ônibus do Perto de mim, então o Voltar leva para lá. */
+export const tabelaAberta = { hash: '', dePerto: false, escolhas: new Map<string, { lado?: string; tipo?: string }>() };
+export const voltarDaTabela = () => { if (tabelaAberta.dePerto) inicio(); else { tabelaAberta.hash = ''; location.hash = '#/linha'; } };
+/** Troca a tela sem deixar rastro no "voltar" do celular. */
+export const trocarPara = (...partes: string[]) => location.replace('#/' + partes.map(encodeURIComponent).join('/'));
 export const ir = (...partes: string[]) => { location.hash = '/' + partes.map(encodeURIComponent).join('/'); };
 
 export const hhmm = (d: Date) => new Date(d.getTime() - 108e5).toISOString().slice(11, 16);

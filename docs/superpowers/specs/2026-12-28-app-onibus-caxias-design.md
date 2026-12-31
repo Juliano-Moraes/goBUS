@@ -33,16 +33,17 @@ O site oficial mostra paradas numeradas, sem horário em cada uma. O Google Maps
 Três abas fixas: **Perto de mim**, **Horários**, **Planejar**. (Trocado em 28/12: o Juliano não achava onde ver o horário de uma linha qualquer.)
 
 ### 3.1 Perto de mim (abre o app)
-- Mapa com a posição da pessoa, círculo de 300 m e até 5 paradas.
+- Mapa com a posição da pessoa, círculo de 500 m e até 5 paradas.
 - Cada parada tem cor e número iguais no mapa e na lista.
 - Botões "Todos", "Saída bairro" e "Saída centro". Ao filtrar, somem as paradas sem ônibus naquele sentido.
 - Por parada: os 5 próximos ônibus, todas as linhas juntas, por ordem de chegada. "Ver mais" abre todos até 3 horas.
 - Até 20 minutos: mostra os minutos e "dá tempo", "corra!" ou "não dá tempo". Acima disso: só o horário.
-- Sem parada em 300 m: mostra as mais próximas, com a distância em destaque.
+- Sem parada em 500 m: mostra as mais próximas, com a distância em destaque.
 - "Abrir mapa" mostra também as paradas mais longe.
 - Tocar numa parada não tira nada do mapa: o círculo, a posição da pessoa e as outras paradas continuam, e o mapa só se move se a parada estiver fora da vista. A escolhida fica maior e com o nome.
-- Lugar escolhido ("Trocar lugar" ou arrastando o mapa): pino e círculo de 300 m laranja. O lugar da pessoa continua em azul, com "Você" e o próprio círculo.
+- Lugar escolhido ("Trocar lugar" ou arrastando o mapa): pino e círculo de 500 m laranja. O lugar da pessoa continua em azul, com "Você" e o próprio círculo.
 - Arrastar o mapa com uma parada aberta também muda o lugar: fecha a parada e lista as do lugar novo (esbarrão de menos de 40 px não conta).
+- O lugar é digitado ali mesmo, no alto do Perto de mim, com sugestões, voz e o botão "Trocar"; não abre outra tela (Juliano, 31/12).
 - Botão "Voltar para o meu local" sobre o mapa, quando há lugar escolhido ou a pessoa saiu da vista. (30/12)
 
 ### 3.2 Horários
@@ -58,6 +59,7 @@ Três abas fixas: **Perto de mim**, **Horários**, **Planejar**. (Trocado em 28/
 - Legenda das cores (próximo, na rua agora, mais tarde, já saiu). Toda hora é clicável e abre trajeto, paradas com a hora e, se estiver na rua, o ônibus.
 - Escolheu uma parada: título "Hora em que o ônibus passa em ..." e mapa com ela. A lista de paradas já traz a hora ao lado e diz de qual saída é.
 - "Hoje" é o primeiro botão e usa a tabela da data (ex.: Véspera de Ano-Novo); os tipos de dia ficam ao lado.
+- A parada ou o ônibus aberto no Perto de mim continua lá quando a pessoa troca de tela e volta, pela aba ou pelo "Voltar" (Juliano, 31/12). Sai ao tocar em "Voltar" nele, na aba já aberta, ao escolher outro lugar, ou meia hora depois do fim da volta do ônibus. Viagem em andamento no Planejar: a aba abre direto nela.
 - "Voltar ao início" leva sempre a Perto de mim, e o menu fica visível. Passo a passo é o voltar do navegador ou do celular.
 - Ônibus sem posição na fonte (30/12, 14:49: 13 de 49 voltas): dizer que é do sistema da empresa e mostrar as horas previstas, sem marcar parada como "passou".
 - Todas as linhas da cidade, sem depender de onde a pessoa está. Busca por número, nome, rua, bairro ou lugar, digitando ou falando. Enter abre a primeira.
@@ -74,8 +76,9 @@ Três abas fixas: **Perto de mim**, **Horários**, **Planejar**. (Trocado em 28/
 - Se a posição tiver mais de 2 minutos, avisar "posição de X min atrás". **[proposta]**
 
 ### 3.5 Planejar
-- De onde você sai (posição atual por padrão), para onde vai, sair às ou chegar até, como paga.
-- Até 3 opções, com no máximo 3 ônibus. **[proposta]**
+- De onde você sai (posição atual por padrão), para onde vai e o horário de partida (já vem "agora"). Não há "chegar até": a pessoa não sabe quanto vai demorar (Juliano, 31/12).
+- Até 4 opções, com no máximo 3 ônibus, cada uma com o tempo total, a hora em que sai, a hora em que chega e o custo.
+- O pagamento não trava o resultado: sem escolher, mostra a faixa de valores; escolhendo, o valor exato, que fica lembrado.
 - Cada etapa com previsto e real. Etapa de ônibus que ainda não saiu aparece como estimativa.
 - Busca por nome de parada, endereço ou toque no mapa.
 
@@ -166,10 +169,10 @@ Em 28/12/2026 não está na lista da fonte nem na matriz. Planilha de 01/09/2026
 
 | Forma | Urbana |
 |---|---|
-| Cartão Caxias Urbano | R$ 6,50 |
-| Vale-transporte | R$ 8,30 |
+| Cartão Caxias Urbano com crédito | R$ 6,50 |
+| Vale-transporte | R$ 9,00 (o site diz 8,30; a diferença é imposto, Juliano 31/12) |
 | Estudante | R$ 4,50 |
-| Dinheiro, crédito ou débito | R$ 9,00 |
+| Dinheiro, cartão do banco ou Pix | R$ 9,00 |
 
 Distritais (caxiasurbano.com.br/tarifas-descontos): cartão e vale-transporte R$ 12,00; estudante R$ 9,00. Em dinheiro, crédito ou débito: Loreto e Fazenda Souza R$ 18,00; Santa Lúcia do Piaí R$ 21,80; Vila Oliva R$ 27,00; São Jorge da Mulada R$ 31,50. Integração de urbana com distrital: **em aberto**. O Juliano vai confirmar a regra; até lá o app só mostra o valor de cada passagem, sem descontar integração.
 
@@ -244,6 +247,37 @@ Cada etapa termina com algo para o Juliano testar no celular. Um teste por vez.
 4. **Planejar**, com custo e integração.
 5. **Apps:** Android e iPhone, ícone, nome, publicação.
 
+## 7.1 Só Caxias do Sul, e celular numa tela só (31/12/2026)
+
+- O mapa não sai da área do município de Caxias do Sul; os municípios vizinhos ficam em cinza. O limite está em `src/regras/limite.json`, gerado por `scripts/limite.ts`.
+- A busca só traz lugares do município com parada a até 2 km. Ruas de mesmo nome aparecem separadas, com o bairro ao lado, e a mais perto do Centro vem antes.
+- Distrito sem parada na fonte (hoje Criúva, Vila Cristina e Vila Seca) não aparece na busca.
+- Quem está a mais de 5 km de qualquer parada vê o Centro, com aviso.
+- No celular, Perto de mim, ônibus no mapa, Horários e o resultado do Planejar cabem numa tela, com "Antes" e "Depois" no lugar da rolagem. No computador o desenho não mudou.
+
+## 7.2 Versão simples e versão detalhada, no celular (31/12/2026)
+
+- **Simples** (como o app abre): uma parada, para onde vai o ônibus e a hora em letra grande. Tocar no ônibus mostra ele andando no mapa. Sem filtros nem favoritas.
+- **Detalhada**: as cinco paradas, filtros, favoritas, "Juntar por linha", hora da posição do GPS e tabela completa. A escolha fica guardada no aparelho.
+- "Aumentar mapa" e "Diminuir mapa" no Perto de mim e no ônibus. Com o ônibus, o mapa grande mantém quanto falta e a hora.
+- No ônibus, a lista de paradas só aparece em "Mostrar paradas". Tocar numa parada do mapa mostra o nome e a hora nela e grifa a mesma parada na lista aberta.
+
+## 7.3 Voltar, legenda e viagem programada (31/12/2026)
+
+- "Voltar" em todas as telas, menos no início do Perto de mim. Ônibus aberto pela tabela volta para a tabela; a tabela volta para a lista de linhas, ou para o Perto de mim se a pessoa veio de lá.
+- A aba Horários reabre a linha, o sentido e o dia que a pessoa estava vendo. O Planejar guarda o trajeto digitado.
+- Tabela da linha: vazado = já passou, verde = rodando, amarelo = próximo, preto = mais tarde, com legenda.
+- Aberto pela tabela, o mapa mostra todas as paradas da linha. A parada tocada mostra nome, hora e sentido.
+- Botão "i" no círculo do mapa explica os 500 metros, as 5 paradas e a ordem dos horários.
+- "Programar viagem": avisos 15 e 5 minutos antes e na hora de sair; "Iniciar viagem" abre o passo a passo. No navegador, só com o app aberto. No aplicativo instalado, os três avisos ficam marcados no relógio do celular e tocam com a tela bloqueada e o app fechado (`src/app/celular.ts`).
+
+## 7.4 Aviso de que o ônibus começou a viagem (31/12/2026)
+
+- Vale para o próximo ônibus que a pessoa vai pegar, na viagem em andamento e na programada; na baldeação, para o segundo ônibus enquanto ela está no primeiro.
+- Só diz que saiu quando o GPS passou do ponto inicial. Sem GPS 3 minutos depois da hora: "devia ter saído às X. Ainda não vi o GPS dele."
+- Avisa uma vez por ônibus, com voz e vibração, e diz a que horas chega na parada dela.
+- Com o aplicativo fechado, este aviso precisa vir do servidor (push), porque depende do GPS do momento. Fazer junto com a hospedagem.
+
 ## 8. Como saber que ficou pronto
 
 - Todas as linhas com horário na fonte aparecem no app, ou estão numa lista de exceções explicada.
@@ -258,3 +292,7 @@ Cada etapa termina com algo para o Juliano testar no celular. Um teste por vez.
 - Nome e marca próprios, sem parecer o app oficial.
 - Contas de desenvolvedor na Google Play e na App Store. O iPhone exige um Mac ou serviço de compilação na nuvem.
 - Hospedagem do servidor (a escolher na etapa 5; antes disso tudo roda localmente).
+- Gerar os aplicativos (Capacitor, `capacitor.config.json`): instalar Java e Android SDK; `npx cap add android`; compilar com `VITE_SERVIDOR=https://endereco-do-servidor`, porque no aplicativo os dados vêm do servidor.
+- No Android, pedir no manifesto: localização, notificações e `SCHEDULE_EXACT_ALARM` (aviso na hora exata).
+- O `appId` (`br.com.jmtech.onibuscaxias`) é provisório e não muda depois de publicado: decidir junto com o nome.
+- Testar no aplicativo: aviso com a tela bloqueada, localização e fala (o reconhecimento de voz do navegador pode não existir ali).

@@ -17,6 +17,11 @@ export function falar(texto: string): Promise<void> {
   });
 }
 
+/** Espera a fala de agora terminar, para um aviso não cortar o outro. */
+export function falarDepois(texto: string, vezes = 20) {
+  if (vezes && window.speechSynthesis?.speaking) setTimeout(() => falarDepois(texto, vezes - 1), 500); else void falar(texto);
+}
+
 const ERROS: Record<string, string> = {
   'not-allowed': 'O microfone está bloqueado. Libere nas configurações do navegador, ou digite.', 'service-not-allowed': 'Este navegador não deixa usar a voz. Abra no Chrome, ou digite.',
   'no-speech': 'Não ouvi nada. Toque no microfone e fale perto do celular.', network: 'A voz precisa de internet. Tente de novo, ou digite.', 'audio-capture': 'Não achei o microfone. Você pode digitar.',
